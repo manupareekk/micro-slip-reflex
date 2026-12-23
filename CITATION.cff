@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code, benchmark, or results in your research, please cite the paper below."
+title: "Separating Benign Micro-Slip from Grasp Failure with Tactile-Wrist Fusion"
+authors:
+  - family-names: Pareek
+    given-names: Manu
+    email: mpareek@gatech.edu
+    affiliation: Georgia Institute of Technology
+  - family-names: Purohit
+    given-names: Atul
+    email: atul.purohit@live.com
+  - family-names: Shah
+    given-names: Arya
+    email: aryashah@gatech.edu
+    affiliation: Georgia Institute of Technology
+date-released: 2026-12-21
+license: MIT
+repository-code: "https://github.com/manupareekk/micro-slip-reflex"
+url: "https://manupareekk.github.io/micro-slip-reflex/"
+identifiers:
+  - type: other
+    value: "arXiv:2612.25707"
+keywords:
+  - tactile sensing
+  - robotics
+  - slip detection
+  - sensor fusion
+  - film
+  - conformal prediction
+  - mujoco
+  - reinforcement learning

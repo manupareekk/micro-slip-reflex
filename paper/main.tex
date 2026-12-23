@@ -1,0 +1,473 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{placeins}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+
+\captionsetup{font=footnotesize}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\title{\bfseries Separating Benign Micro-Slip from Grasp Failure\\
+with Tactile-Wrist Fusion}
+\author{
+  Manu Pareek\\
+  \texttt{mpareek@gatech.edu}
+  \and
+  Atul Purohit\\
+  \texttt{atul.purohit@live.com}
+  \and
+  Arya Shah\\
+  \texttt{aryashah@gatech.edu}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fingertip tactile sensors can detect local slip before a grasp fails, but local slip also occurs during successful grasps. Across an exploratory 2,800-episode MuJoCo suite and a de-collinearized 1,120-episode multi-seed benchmark spanning five grippers and seven tasks, a heuristic tactile shear-lag detector drops from $0.978$--$1.000$ zero-slip AUROC to $0.563$--$0.640$ operational AUROC when safe holds with benign micro-slip are treated as negatives. On the de-collinearized 15-feature Stribeck test split ($231$ slips, $189$ holds), tactile-wrist concatenation and Feature-wise Linear Modulation (\texttt{FiLM TacWrist-Fuse}) achieve nearly identical operational AUROC ($0.9079$ vs.\ $0.9112$), yet \texttt{FiLM} detects substantially more failures at $5\%$ target false-positive rate ($64.07\%$ at $9.52\%$ realized FPR vs.\ $45.45\%$ at $11.11\%$ realized FPR; exact McNemar $p{=}1.03{\times}10^{-7}$) and at $1\%$ target FPR ($46.75\%$ vs.\ $17.75\%$). Across $320$ slips and $173$ holds per seed, a bounded proportional reflex rescues $46.56\%$ uncrushed ($11.88\%$ slip crush), whereas three-seed cost-aware Proximal Policy Optimization (PPO) rescues $43.13\pm 1.55\%$ while cutting slip crush to $6.36\pm 0.39\%$ and excess impulse to $0.552$~N\,$\cdot$\,s. On an 80-episode 3D zero-shot transfer test, \texttt{FiLM} reaches $0.9824$ operational AUROC and both proportional and zero-shot 1-DoF PPO rescue $43/43$ ($100.0\%$) slips with $0.0\%$ crush, though PPO exhibits an $83.78\%$ held false-boost rate (vs.\ $35.14\%$).
+\end{abstract}
+
+\section{Introduction}
+Contact-rich manipulation tasks such as opening latching drawers, lifting fragile containers, and extracting tight plugs require reliable early warning of grasp failure. In a symmetric two-finger pinch, opposing normal forces cancel at the wrist, so a wrist force/torque (F/T) sensor observes external pull loads without directly measuring internal grasp margin \citep{r1,r2}. Compliant domed fingertips distribute normal stress unevenly, causing lightly loaded perimeter taxels to slip before central contacts detach \citep{r4,r3}.
+
+Local slip alone does not indicate impending failure. Held grasps with realistic grip forces often exhibit benign perimeter slip during a safe pull. Evaluating a slip detector only against strongly clamped, zero-slip holds therefore overstates operational accuracy and triggers false alarms during normal manipulation. We call this evaluation pitfall the \emph{benign micro-slip trap}. Further challenges arise from velocity-weakening (Stribeck) friction, wrist-force transients during safe latch breakaways, and reactive grip reflexes that prevent drops only by crushing fragile objects.
+
+We investigate four questions in simulation: (1) how including successful grasps with benign micro-slip changes tactile and wrist detector performance; (2) how multimodal tactile-wrist fusion compares against single-modality Temporal Convolutional Networks (TCNs) when tested on held-out grippers; (3) whether learning a bounded Proximal Policy Optimization (PPO) grip reflex improves upon a matched bounded proportional reflex driven by a supervised slip prior; and (4) how fingertip compliance, dome radius, and a separate 3D four-degree-of-freedom (4-DoF) lift-and-pull setup affect these trade-offs (Figure~\ref{fig:overview}).
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{figures/fig0_overview.pdf}
+\caption{\textbf{Overview of the benign micro-slip trap and cross-gripper reflex pipeline.} (a) Evaluating detectors only against zero-slip holds masks false alarms on safe pulls with benign perimeter slip, whereas operational evaluation tests against all held pulls under Stribeck weakening. (b) Load-normalized tactile and wrist streams are fused via FiLM conditioning, calibrated to a target FPR, and fed to a bounded reflex controller that balances uncrushed rescue against fragile-object crush.}
+\label{fig:overview}
+\end{figure}
+
+Our study makes three contributions:
+\begin{enumerate}
+  \item \textbf{Stribeck benchmark and benign micro-slip quantification.} Across both an initial 2,800-episode suite and a de-collinearized 1,120-episode benchmark spanning five grippers and seven tasks, heuristic tactile shear-lag collapses from $0.978$--$1.000$ zero-slip AUROC to $0.563$--$0.640$ operational AUROC.
+  \item \textbf{Cross-gripper tactile-wrist fusion.} Under leave-one-gripper-out cross-validation (LOGO-CV), multimodal fusion beats unimodal wrist and tactile TCNs; on the de-collinearized 15-feature split, \texttt{FiLM TacWrist-Fuse} and concatenation have similar AUROC ($0.9112$ vs.\ $0.9079$), but \texttt{FiLM} achieves higher operational catch rates at $5\%$ ($64.07\%$ vs.\ $45.45\%$) and $1\%$ ($46.75\%$ vs.\ $17.75\%$) target FPRs.
+  \item \textbf{Cost-aware bounded reflex and 3D transfer.} Across three PPO seeds ($320$ slips/seed), cost-aware PPO rescues $43.13\pm 1.55\%$ uncrushed while cutting slip crush to $6.36\pm 0.39\%$ (vs.\ $46.56\%$ rescue / $11.88\%$ crush for proportional control), and transfers zero-shot to an 80-episode 3D test with $100\%$ rescue ($43/43$) and $0\%$ crush alongside an $83.78\%$ held false-boost rate.
+\end{enumerate}
+
+\section{Stribeck Manipulation Benchmark}
+\subsection{Grippers and Tasks}
+Simulations run in MuJoCo \citep{r7} using an implicit-fast elliptic friction cone solver with physics step $0.2$~ms, \texttt{impratio}=20, and \texttt{noslip\_iterations}=15, sampled at $1$~kHz. Each finger carries a spherical-dome array of spring-damper taxels (mass $5$~g per taxel, normal and tangential stiffnesses $k_n$ and $k_t$, critically damped with $c_n = 2\sqrt{k_n m_{\mathrm{tax}}}$ and $c_t = 2\sqrt{k_t m_{\mathrm{tax}}}$, dome radius $R$). Taxels contact a rigid handle under a first-order actuator lag $\tau$ ($F_g \leftarrow F_g + (F_{\mathrm{target}}-F_g)\Delta t/\tau$ during closed-loop reflexes). Tables~\ref{tab:grippers} and~\ref{tab:tasks} summarize the five grippers and seven articulated tasks. \texttt{franka\_hand} and \texttt{robotiq\_2f85} force ceilings use published $70$~N and $235$~N limits; compliance and catch profiles are simulation parameters. Note that \texttt{so\_arm\_jaw} ($F_{\max}{=}25$~N, $\mu{=}0.35$) has a maximum static friction of $2\mu F_{\max}{=}17.5$~N ($7.0$~N on \texttt{wet\_handle}), making six of the seven tasks physically unholdable and causing force-ceiling clamping across safety factors. In addition, the $5$~g per-taxel mass yields $400$--$880$~g of taxel mass per gripper while body damping assumes a fixed $0.8$~kg moving mass.
+
+\begin{table}[tbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Gripper ID & \shortstack{Taxel grid\\(total)} & \shortstack{Pitch\\(mm)} & \shortstack{Dome $R$\\(m)} & \shortstack{Stiffness $k_n/k_t$\\(N/m)} & Friction $\mu$ & \shortstack{Max. force $F_{\max}$\\(N)} & \shortstack{Lag $\tau$\\(s)} \\
+\midrule
+\texttt{franka\_hand} & $9 \times 6$ (108) & 2.0 & 0.050 & 2000 / 600 & 0.60 & 70 & 0.08 \\
+\texttt{robotiq\_2f85} & $11 \times 8$ (176) & 2.0 & 0.080 & 1500 / 400 & 1.00 & 235 & 0.03 \\
+\texttt{so\_arm\_jaw} & $8 \times 5$ (80) & 2.0 & 0.200 & 8000 / 4000 & 0.35 & 25 & 0.05 \\
+\texttt{finray\_tpu} & $14 \times 6$ (168) & 3.0 & 0.030 & 400 / 120 & 1.00 & 30 & 0.06 \\
+\texttt{digit\_gel} & $9 \times 8$ (144) & 2.0 & 0.015 & 300 / 150 & 1.10 & 40 & 0.03 \\
+\bottomrule
+\end{tabular}
+\caption{Parameterized five-gripper suite spanning stiff low-cost jaws (\texttt{so\_arm\_jaw}), industrial grippers (\texttt{franka\_hand}, \texttt{robotiq\_2f85}), and compliant elastomers (\texttt{finray\_tpu}, \texttt{digit\_gel}).}
+\label{tab:grippers}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrllrr@{}}
+\toprule
+Task ID & \shortstack{Mass\\(kg)} & \shortstack{Damping\\(N$\cdot$s/m)} & \shortstack{Dry friction\\(N)} & Catch peak (N) \& profile & Gravity & \shortstack{Handle half-X\\(mm)} & \shortstack{Friction\\scale} \\
+\midrule
+\texttt{drawer\_light} & 1.5 & 3 & 2 & 0 (lin) & Off & 6 & $1.0\times$ \\
+\texttt{drawer\_softclose} & 8.0 & 40 & 6 & 30 over 10 mm (lin) & Off & 6 & $1.0\times$ \\
+\texttt{cabinet\_magnet} & 2.5 & 2 & 1 & 25 over 3 mm (exp) & Off & 6 & $1.0\times$ \\
+\texttt{jug\_lift} & 3.0 & 0 & 0 & 0 (lin) & On & 10 & $1.0\times$ \\
+\texttt{tight\_book} & 0.8 & 5 & 18 & 10 over 2 mm (lin) & Off & 12 & $1.0\times$ \\
+\texttt{unplug} & 0.2 & 0 & 3 & 35 over 4 mm (lin) & Off & 8 & $1.0\times$ \\
+\texttt{wet\_handle} & 4.0 & 20 & 4 & 15 over 10 mm (lin) & Off & 6 & $0.4\times$ \\
+\bottomrule
+\end{tabular}
+\caption{Seven articulated manipulation tasks covering linear (lin) and exponential ($25\exp(-x/3\text{ mm})$, exp) breakaway latches, inertia, gravitational lift, and contaminated surface friction.}
+\label{tab:tasks}
+\end{table}
+
+\subsection{Stribeck Contact and Labels}
+Each taxel $i$ uses a Gaussian Stribeck transition with kinetic-to-static ratio $\alpha=\mu_k/\mu_s$ and characteristic speed $v_s=0.015$~m/s:
+\begin{equation}
+  \mu_{\mathrm{eff},i}(v_{\mathrm{rel},i})=\mu_k+(\mu_s-\mu_k)\exp\!\left[-(v_{\mathrm{rel},i}/v_s)^2\right].
+  \label{eq:stribeck}
+\end{equation}
+Prior to each $0.2$~ms physics substep, each priority-1 taxel updates its sliding friction coefficient from the start-of-step relative velocity $|v_{\mathrm{rel},i}|$. We compare Coulomb friction ($\alpha{=}1.00$) against velocity weakening ($\alpha{=}0.70$). Initial grip force is $F_{g,0} = \min(\mathrm{sf}\cdot F_{\mathrm{need}}, F_{\max})$, where $F_{\mathrm{need}}$ is the required pull force divided by $2\mu\mu_{\mathrm{scale}}$. Episodes vary safety factor $\mathrm{sf}\in\{0.65, 0.90, 1.25, 1.85\}$ and friction jitter $\{0.85, 1.15\}$ across two contact regimes and five sensor-noise seeds ($2 \times 5 \times 5 \times 7 \times 4 \times 2 = 2{,}800$ pulls; note that seeds 0--4 vary sensor noise only, with identical underlying MuJoCo trajectories).
+
+We record the first taxel slip $t_{\mathrm{first}}$ and the first time $t_{\mathrm{inc}}$ that the load-weighted slip fraction $\phi_{\mathrm{inc}} = \sum_{i \in \mathrm{slip}} f_{n,i} / \sum_i f_{n,i}$ reaches $0.10$, where taxel $i$ is slipping if $f_{n,i} > 0.01$~N, $|v_{\mathrm{rel},i}| > 10^{-3}$~m/s, and tangential utilization $f_{t,i}/(\mu_{\mathrm{cur},i}f_{n,i}) > 0.95$. Gross loss occurs when relative handle slip exceeds pad clearance $\min(0.015, \frac{n_x-1}{2}\text{pitch}+\text{half-X}-0.001)$~m or total normal load falls below $0.1 F_{g,0}$. A pull without gross loss is held; a held pull without first taxel slip is a zero-slip hold. \emph{Operational} detector metrics use all held pulls as negatives (including benign micro-slip), whereas \emph{zero-slip} metrics exclude held pulls with micro-slip.
+
+\subsection{Normalized Multimodal Features}
+At $1$~kHz, wrist force $f_{w,\mathrm{raw}}$ (with Gaussian noise $\sigma_w{=}0.05$~N) is filtered using a second-order $30$~Hz Butterworth low-pass filter ($f_{\mathrm{lpf}}$) and a $35$--$220$~Hz band-pass filter ($f_{\mathrm{bpf}}$), while Gaussian noise is added to taxel normal forces ($\sigma_{f_n}{=}0.005$~N) and shear forces ($\sigma_{k_t\delta}{=}0.0005$~N). The engineered 16-dimensional feature vector $\mathbf{x}_t$ comprises eight grip-normalized tactile features ($x_0$--$x_7$, computed over active taxels $\tilde{f}_{n,i} > 0.03$~N per pad): pad-maximum and pad-mean shear-lag fractions ($L_p$ weighted by $\tilde{f}_{n,i}$ where $d_i < 0.85 p_{90}$), 90th and 10th shear-force percentiles normalized by $\max(0.25 F_g, 0.5)$, intra-pad shear spread $(p_{90}-p_{10})/(p_{90}+0.03)$, shear coefficient of variation, total contact load normalized by $\max(2 F_g, 1.0)$, and pad asymmetry $|N_0-N_1|/(N_0+N_1+1.0)$. The eight load-normalized wrist features ($x_8$--$x_{15}$) are $f_{\mathrm{lpf}}/\max(F_g, 1.0)$, force slope $10\,\Delta f_{\mathrm{lpf}}/\max(F_g, 1.0)$, band-pass ratio $|f_{\mathrm{bpf}}|/\max(f_{\max,\mathrm{lpf}}, 3.0)$, wrist-to-grip ratio $f_{\mathrm{lpf}}/\max(2 F_g, 1.0)$, filter residual $(f_{w,\mathrm{raw}}-f_{\mathrm{lpf}})/\max(f_{\max,\mathrm{lpf}}, 3.0)$, normalized grip command $F_g/50.0$ ($x_{13}$), exponential moving average (EMA) vibration ratio $v_{\mathrm{rms}}/\max(|f_{\mathrm{lpf}}|, 2.0)$ ($v_{\mathrm{rms},t}=0.92 v_{\mathrm{rms},t-1}+0.08|f_{\mathrm{bpf},t}|$, $\tau{\approx}12$~ms, not an FFT), and downward drop rate $d_{f,\mathrm{neg}}/\max(100 f_{\max,\mathrm{lpf}}, 200.0)$. Across all 2,800 episodes, $\min F_g = 1.75\text{ N} > 1.0\text{ N}$, so $x_{11} = 0.5\,x_8$ is strictly collinear ($r{=}1.000$). In the encoders, the tactile stream receives 9 channels ($[x_0..x_7, x_{13}]$, including $F_g/50$), the wrist stream receives 8 channels ($[x_8..x_{15}]$), and concatenation receives all 16 channels ($[x_0..x_{15}]$).
+
+Legacy heuristics such as wrist force-drop, normalized high-pass (HP) jerk, and vibration ratio rank safe catch-release transients on detent pulls (\texttt{cabinet\_magnet}, \texttt{unplug}) as failures. Moreover, because held pulls are scored over the full episode past breakaway (where $f_{\mathrm{lpf}}$ drops $\sim 96\%$ from peak) while slipped pulls are truncated pre-loss (while $f_{\mathrm{lpf}}$ remains near peak), the legacy wrist force-drop score has median $0.961$ on held pulls versus $0.176$ on slipped pulls, inverting its ranking to near-$0.000$ AUROC.
+
+\section{Fusion and Reflex Control}
+\subsection{Architecture and Conformal Split}
+Within each leave-one-gripper-out cross-validation (LOGO-CV) fold, detectors train on Seed 0 of four grippers and test on Seeds 2--4 of the fifth gripper. Positive training steps satisfy $\phi_{\mathrm{inc}} \ge 0.10$ in a pull that subsequently fails, sampled across 24~ms windows (stride 3) with \texttt{AdamW} (learning rate $1.2{\times}10^{-3}$, 12 epochs, weighted binary cross-entropy). Thresholds are calibrated at episode level using maximum per-pull score on Seed 1 held pulls at conformal quantile $q=\min(1, \lceil(1-\alpha_{\mathrm{FPR}})(n+1)\rceil/n)$ for target false-positive rate (FPR) $\alpha_{\mathrm{FPR}}$. In the main v3 run, Seed 1 held pulls are pooled across all five grippers ($n{=}117$ Stribeck, $n{=}165$ Coulomb), so calibration is not strictly gripper-disjoint; we report a strictly gripper-disjoint calibration check in Section~\ref{sec:results}.
+
+The concatenation baseline (\texttt{TacWrist-Concat TCN}) and unimodal baselines (\texttt{Wrist-TCN}, \texttt{Tac-TCN}) use a 3-layer 64-channel Temporal Convolutional Network (TCN) with symmetric kernel-5/3 convolutions (\texttt{dilation=1}, \texttt{GroupNorm(4)}, \texttt{SiLU} activations, global average pooling, and a 32-unit MLP head). \texttt{FiLM TacWrist-Fuse} uses two 48-channel 2-layer encoders (\texttt{Conv1d(k=5, pad=2, dilation=1)} with \texttt{GroupNorm(4)} and \texttt{SiLU}) producing $h_{\mathrm{tac}}\in\mathbb{R}^{48\times W}$ and pooled wrist context $h_{\mathrm{wri}}\in\mathbb{R}^{48}$. Wrist context modulates tactile features before pooling \citep{r13}:
+\begin{align}
+ h_{\mathrm{mod}} &= [1+\tanh(W_\gamma h_{\mathrm{wri}})]\odot h_{\mathrm{tac}}+W_\beta h_{\mathrm{wri}}, \nonumber\\
+ p_{\mathrm{slip}} &= \sigma\!\left(\operatorname{head}([\operatorname{Pool}(h_{\mathrm{mod}}),h_{\mathrm{wri}}])\right),
+ \label{eq:film}
+\end{align}
+where $\operatorname{head}$ is a 2-layer MLP (`Linear(96, 32) -> SiLU -> Linear(32, 1)`).
+
+\subsection{Bounded Control and Baselines}
+To penalize crushing fragile payloads, we define the crush ceiling $F_{\mathrm{crush}}=\max(1.25 F_{g,0},\min(0.94 F_{\max},1.55 F_{\mathrm{need}}))$. The closed-loop controller runs at $200$~Hz ($5$~ms step), observing the 32-D frozen \texttt{FiLM} penultimate representation $h_{32}$ and normalized actuator state $s_{\mathrm{act}}=[(F_g-F_{g,0})/F_{g,0},(F_{\max}-F_g)/F_{\max}]$. Rather than integrating force increments under sustained alarm, it applies a bounded multiplier with a dead zone:
+\begin{align}
+ u &= \sigma\!\left(g_{\mathrm{MLP}}([h_{32},s_{\mathrm{act}}])+3.5(p_{\mathrm{slip}}-0.5)\right),\nonumber\\
+ u_{\mathrm{eff}} &= \max(0,u-0.22)/0.78,\nonumber\\
+ F_{\mathrm{target}} &= \min\!\left(F_{\max},F_{g,0}(1+1.55u_{\mathrm{eff}})\right),
+ \label{eq:reflex}
+\end{align}
+where $g_{\mathrm{MLP}}$ is a 2-layer 32-unit \texttt{SiLU} MLP. PPO \citep{r14} trains one policy per fold for 8 iterations (`AdamW` lr $2{\times}10^{-3}$, $\gamma{=}0.98$, Generalized Advantage Estimation $\lambda{=}0.95$, clip $0.2$) on 20 Seed-0 training episodes (10 feasible slips + 10 safe holds), selecting the checkpoint maximizing mean episode utility $U_{\mathrm{ep}} = \mathbf{1}_{\mathrm{opened}\land\neg\mathrm{crushed}} - 1.2\,\mathbf{1}_{\mathrm{crushed}} - 0.15\,\mathbf{1}_{\mathrm{fb}} - 0.04\,I_{\mathrm{excess}}$ on those training rollouts. Per-step reward combines dense drawer progress $0.8\,\Delta x/0.06$ with impulse penalty $-0.002\max(0, F_g-F_{g,0})$, per-step crush penalty $-0.15\,\mathbf{1}_{\mathrm{crushed}}$, and held false-boost penalty $-0.08\,u_{\mathrm{eff}}\,\mathbf{1}_{\mathrm{held}}$, plus terminal bonuses ($+5.0$ uncrushed slip rescue, $+1.2$ clean hold) and terminal crush penalty ($-3.5$).
+
+We compare against nominal open loop; bang-bang clamping triggered by tactile shear-lag $>0.25$ or by \texttt{FiLM}/\texttt{Concat} at $5\%$ FPR; a $+75\%$ discrete boost on $5\%$ FPR alarm; a heuristic Control Barrier Function (CBF)-inspired adaptive ratio filter commanding $f_{\mathrm{lpf}}/(2\mu\cdot 0.434)$ above tension ratio $0.62$ \citep{r12}; Eq.~\eqref{eq:reflex} with $g_{\mathrm{MLP}}=0$ (bounded proportional control using \texttt{FiLM} or \texttt{Concat}); and PPO trained without the skip prior $3.5(p_{\mathrm{slip}}-0.5)$.
+
+\section{Experimental Results}
+\label{sec:results}
+\subsection{Operational Slip Detection}
+Table~\ref{tab:detectors}, Figure~\ref{fig:operational}, and Figure~\ref{fig:warning} summarize LOGO-CV detection on held-out Stribeck pulls. Legacy wrist force-drop ($0.024$), HP+jerk ($0.173$), and EMA vibration ratio ($0.353$) score below chance, while wrist-to-grip ratio reaches $0.694$ AUROC ($11.7\%$ caught at $5\%$ FPR). Heuristic tactile shear-lag reaches $0.978$ AUROC against zero-slip holds (`ZS AUROC`) but drops to $0.640$ operational AUROC (`Op. AUROC`) with $0.0\%$ catches at $5\%$ FPR, demonstrating the benign micro-slip trap (Figure~\ref{fig:operational}(a)).
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{figures/fig1.pdf}
+\caption{\textbf{Operational and zero-slip detection across contact regimes.} (a) Pre-loss AUROC against all held pulls (operational) versus zero-slip holds across test seeds 2--4. Tactile shear-lag drops from $0.978$ to $0.640$ once benign micro-slip is included. (b) Operational AUROC under Coulomb ($\alpha{=}1.00$) versus Stribeck ($\alpha{=}0.70$) contact, including \texttt{TacWrist-Concat}.}
+\label{fig:operational}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{figures/fig2.pdf}
+\caption{\textbf{Detection trade-offs by target false-positive rate.} (a) Pre-loss catch rate at $1\%$, $5\%$, and $10\%$ conformal FPR targets across test seeds 2--4. (b) Median pre-loss warning time (ms) among failures caught by each detector at the $5\%$ target.}
+\label{fig:warning}
+\end{figure}
+
+At the $5\%$ FPR target (Figure~\ref{fig:warning}), \texttt{TacWrist-Concat} reaches $0.926$ Op. AUROC and catches $53.4\%$ of failures ($58.0$~ms median warning), while \texttt{FiLM TacWrist-Fuse} reaches $0.924$ Op. AUROC and catches $51.7\%$ ($75.0$~ms median warning), both exceeding \texttt{Wrist-TCN} ($0.860$) and \texttt{Tac-TCN} ($0.885$). At $10\%$ FPR, \texttt{TacWrist-Concat} catches $71.6\%$ ($0.0\%$ zero-slip FPR) vs.\ $66.9\%$ ($11.1\%$ zero-slip FPR) for \texttt{FiLM}. Because warning time is measured only on each detector's caught failures, the $17.0$~ms gap does not establish earlier warning on identical failure episodes.
+
+Table~\ref{tab:physics} and Figure~\ref{fig:operational}(b) compare Coulomb ($345$ slips) and Stribeck ($489$ slips) regimes. Under Coulomb contact, \texttt{FiLM} genuinely outperforms \texttt{TacWrist-Concat} ($0.948$ vs.\ $0.925$ Op. AUROC; $62.6\%$ vs.\ $56.5\%$ caught). Across three independent PyTorch initialization seeds (`42, 43, 44`), catch-rate standard deviation is $\pm 2.8$--$5.9\%$ (compared with $\pm 0.0$--$0.3\%$ across sensor-noise seeds), with 3-seed Op. AUROC of $0.947{\pm}0.005$ (\texttt{FiLM}) vs.\ $0.915{\pm}0.012$ (\texttt{Concat}) under Coulomb and $0.925{\pm}0.003$ vs.\ $0.920{\pm}0.002$ under Stribeck. Enforcing strictly gripper-disjoint Seed 1 calibration maintains $5\%$ target FPR ($3.4\%$ \texttt{FiLM}, $5.1\%$ \texttt{Concat}) with $50.9\%$ (\texttt{FiLM}) and $46.6\%$ (\texttt{Concat}) caught.
+
+\begin{table}[tbp]
+\centering
+\small
+\setlength{\tabcolsep}{2.25pt}
+\begin{tabular}{@{}rlrrrrrrr@{}}
+\toprule
+\shortstack{Target\\FPR} & Detector & Caught & \shortstack{Warning\\median (ms)} & \shortstack{All-held\\FPR} & \shortstack{Zero-slip\\FPR} & \shortstack{Op.\\AUROC} & \shortstack{ZS\\AUROC} & \shortstack{Op.\\AUPRC} \\
+\midrule
+1\% & Wrist Force-Drop (Legacy) & $0.0\pm0.0$\% & $0.0\pm0.0$ & $0.6\pm0.4$\% & $0.0\%$ & $0.024\pm0.000$ & $0.000$ & $0.387$ \\
+1\% & Wrist HP+Jerk (Normalized) & $0.0\pm0.0$\% & $0.0\pm0.0$ & $0.0\pm0.0$\% & $0.0\%$ & $0.173\pm0.001$ & $0.123$ & $0.415$ \\
+1\% & Wrist Vibration Ratio & $0.0\pm0.0$\% & $0.0\pm0.0$ & $0.0\pm0.0$\% & $0.0\%$ & $0.353\pm0.014$ & $0.240$ & $0.499$ \\
+1\% & Wrist-to-Grip Ratio & $3.1\pm0.0$\% & $7.0\pm0.0$ & $0.6\pm0.4$\% & $0.0\%$ & $0.694\pm0.000$ & $0.731$ & $0.744$ \\
+1\% & Tactile Shear-Lag (Heuristic) & $0.0\pm0.0$\% & $0.0\pm0.0$ & $0.8\pm0.0$\% & $0.0\%$ & $0.640\pm0.000$ & $0.978$ & $0.600$ \\
+1\% & Wrist-TCN (LOGO-CV) & $22.9\pm0.3$\% & $22.8\pm3.5$ & $0.8\pm0.0$\% & $0.0\%$ & $0.860\pm0.003$ & $0.811$ & $0.900$ \\
+1\% & Tac-TCN (LOGO-CV) & $8.0\pm0.0$\% & $71.0\pm0.0$ & $1.1\pm0.4$\% & $0.0\%$ & $0.885\pm0.000$ & $0.938$ & $0.890$ \\
+1\% & TacWrist-Concat TCN (LOGO-CV) & $7.8\pm0.3$\% & $27.7\pm3.8$ & $0.6\pm0.4$\% & $0.0\%$ & $0.926\pm0.000$ & $0.997$ & $0.926$ \\
+1\% & FiLM TacWrist-Fuse (LOGO-CV) & $4.1\pm0.3$\% & $45.8\pm3.3$ & $0.8\pm0.0$\% & $0.0\%$ & $0.924\pm0.000$ & $0.954$ & $0.920$ \\
+\midrule
+5\% & Wrist Force-Drop (Legacy) & $0.0\pm0.0$\% & $0.0\pm0.0$ & $3.4\pm0.0$\% & $0.0\%$ & $0.024\pm0.000$ & $0.000$ & $0.387$ \\
+5\% & Wrist HP+Jerk (Normalized) & $0.0\pm0.0$\% & $0.0\pm0.0$ & $3.4\pm0.0$\% & $0.0\%$ & $0.173\pm0.001$ & $0.123$ & $0.415$ \\
+5\% & Wrist Vibration Ratio & $0.0\pm0.0$\% & $0.0\pm0.0$ & $4.0\pm0.4$\% & $0.0\%$ & $0.353\pm0.014$ & $0.240$ & $0.499$ \\
+5\% & Wrist-to-Grip Ratio & $11.7\pm0.0$\% & $17.0\pm0.0$ & $4.3\pm0.0$\% & $0.0\%$ & $0.694\pm0.000$ & $0.731$ & $0.744$ \\
+5\% & Tactile Shear-Lag (Heuristic) & $0.0\pm0.0$\% & $0.0\pm0.0$ & $5.1\pm0.0$\% & $0.0\%$ & $0.640\pm0.000$ & $0.978$ & $0.600$ \\
+5\% & Wrist-TCN (LOGO-CV) & $51.1\pm1.3$\% & $73.3\pm0.9$ & $3.4\pm1.2$\% & $0.0\%$ & $0.860\pm0.003$ & $0.811$ & $0.900$ \\
+5\% & Tac-TCN (LOGO-CV) & $25.8\pm0.0$\% & $47.5\pm0.0$ & $3.4\pm0.0$\% & $0.0\%$ & $0.885\pm0.000$ & $0.938$ & $0.890$ \\
+5\% & TacWrist-Concat TCN (LOGO-CV) & $53.4\pm0.0$\% & $58.0\pm0.0$ & $3.7\pm0.4$\% & $0.0\%$ & $0.926\pm0.000$ & $0.997$ & $0.926$ \\
+5\% & FiLM TacWrist-Fuse (LOGO-CV) & $51.7\pm0.3$\% & $75.0\pm0.0$ & $3.7\pm0.4$\% & $0.0\%$ & $0.924\pm0.000$ & $0.954$ & $0.920$ \\
+\midrule
+10\% & Wrist Force-Drop (Legacy) & $0.0\pm0.0$\% & $0.0\pm0.0$ & $8.6\pm0.0$\% & $0.0\%$ & $0.024\pm0.000$ & $0.000$ & $0.387$ \\
+10\% & Wrist HP+Jerk (Normalized) & $0.0\pm0.0$\% & $0.0\pm0.0$ & $10.3\pm1.2$\% & $0.0\%$ & $0.173\pm0.001$ & $0.123$ & $0.415$ \\
+10\% & Wrist Vibration Ratio & $0.0\pm0.0$\% & $0.0\pm0.0$ & $7.7\pm0.7$\% & $0.0\%$ & $0.353\pm0.014$ & $0.240$ & $0.499$ \\
+10\% & Wrist-to-Grip Ratio & $22.7\pm0.0$\% & $26.0\pm0.0$ & $8.8\pm0.4$\% & $3.7\%$ & $0.694\pm0.000$ & $0.731$ & $0.744$ \\
+10\% & Tactile Shear-Lag (Heuristic) & $0.6\pm0.0$\% & $37.0\pm0.0$ & $8.6\pm0.0$\% & $0.0\%$ & $0.640\pm0.000$ & $0.978$ & $0.600$ \\
+10\% & Wrist-TCN (LOGO-CV) & $55.0\pm1.2$\% & $75.3\pm0.5$ & $10.0\pm1.5$\% & $18.5\%$ & $0.860\pm0.003$ & $0.811$ & $0.900$ \\
+10\% & Tac-TCN (LOGO-CV) & $62.2\pm0.3$\% & $70.7\pm0.5$ & $9.1\pm0.8$\% & $0.0\%$ & $0.885\pm0.000$ & $0.938$ & $0.890$ \\
+10\% & TacWrist-Concat TCN (LOGO-CV) & $71.6\pm0.3$\% & $57.7\pm0.9$ & $9.4\pm0.0$\% & $0.0\%$ & $0.926\pm0.000$ & $0.997$ & $0.926$ \\
+10\% & FiLM TacWrist-Fuse (LOGO-CV) & $66.9\pm0.5$\% & $73.0\pm0.0$ & $9.4\pm0.0$\% & $11.1\%$ & $0.924\pm0.000$ & $0.954$ & $0.920$ \\
+\bottomrule
+\end{tabular}
+\caption{Multi-seed LOGO-CV slip detection across target conformal FPRs (test seeds 2, 3, and 4; mean $\pm$ std over sensor noise). Multimodal fusion beats unimodal TCNs and analytical heuristics, while \texttt{TacWrist-Concat} edges out \texttt{FiLM} on operational AUROC and catch rate.}
+\label{tab:detectors}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Physics & Detector & \shortstack{Total\\slips} & \shortstack{Caught\\(\%)} & \shortstack{Warning\\median (ms)} & \shortstack{All-held\\FPR} & \shortstack{Op.\\AUROC} & \shortstack{Op.\\AUPRC} \\
+\midrule
+Coulomb (1.00) & Wrist Vibration Ratio & 345 & $0.0\pm0.0$\% & $0.0$ & $4.4\%$ & $0.373\pm0.018$ & $0.350$ \\
+Coulomb (1.00) & Wrist-to-Grip Ratio & 345 & $27.8\pm0.0$\% & $64.5$ & $4.2\%$ & $0.768\pm0.000$ & $0.669$ \\
+Coulomb (1.00) & Tactile Shear-Lag (Heuristic) & 345 & $0.0\pm0.0$\% & $0.0$ & $4.6\%$ & $0.628\pm0.000$ & $0.438$ \\
+Coulomb (1.00) & Wrist-TCN (LOGO-CV) & 345 & $47.0\pm0.0$\% & $70.0$ & $4.2\%$ & $0.831\pm0.004$ & $0.805$ \\
+Coulomb (1.00) & Tac-TCN (LOGO-CV) & 345 & $21.7\pm0.0$\% & $32.3$ & $4.4\%$ & $0.875\pm0.000$ & $0.783$ \\
+Coulomb (1.00) & TacWrist-Concat TCN (LOGO-CV) & 345 & $56.5\pm0.0$\% & $56.0$ & $4.8\%$ & $0.925\pm0.000$ & $0.896$ \\
+Coulomb (1.00) & FiLM TacWrist-Fuse (LOGO-CV, Ours) & 345 & $62.6\pm0.0$\% & $97.0$ & $4.8\%$ & $0.948\pm0.000$ & $0.917$ \\
+\midrule
+Stribeck (0.70) & Wrist Vibration Ratio & 489 & $0.0\pm0.0$\% & $0.0$ & $4.0\%$ & $0.353\pm0.014$ & $0.499$ \\
+Stribeck (0.70) & Wrist-to-Grip Ratio & 489 & $11.7\pm0.0$\% & $17.0$ & $4.3\%$ & $0.694\pm0.000$ & $0.744$ \\
+Stribeck (0.70) & Tactile Shear-Lag (Heuristic) & 489 & $0.0\pm0.0$\% & $0.0$ & $5.1\%$ & $0.640\pm0.000$ & $0.600$ \\
+Stribeck (0.70) & Wrist-TCN (LOGO-CV) & 489 & $51.1\pm1.3$\% & $73.3$ & $3.4\%$ & $0.860\pm0.003$ & $0.900$ \\
+Stribeck (0.70) & Tac-TCN (LOGO-CV) & 489 & $25.8\pm0.0$\% & $47.5$ & $3.4\%$ & $0.885\pm0.000$ & $0.890$ \\
+Stribeck (0.70) & TacWrist-Concat TCN (LOGO-CV) & 489 & $53.4\pm0.0$\% & $58.0$ & $3.7\%$ & $0.926\pm0.000$ & $0.926$ \\
+Stribeck (0.70) & FiLM TacWrist-Fuse (LOGO-CV, Ours) & 489 & $51.7\pm0.3$\% & $75.0$ & $3.7\%$ & $0.924\pm0.000$ & $0.920$ \\
+\bottomrule
+\end{tabular}
+\caption{Coulomb ($\alpha{=}1.00$) versus Stribeck ($\alpha{=}0.70$) detection at the $5\%$ FPR target (including \texttt{TacWrist-Concat}). Under Coulomb friction, \texttt{FiLM} outperforms concatenation across AUROC, catch rate, and warning lead time.}
+\label{tab:physics}
+\end{table}
+
+\subsection{Closed-Loop Rescue Trade-Offs}
+Table~\ref{tab:reflex} and Figure~\ref{fig:rescue} evaluate closed-loop controllers on $75$ feasible slip trials and $75$ non-saturated hold trials per controller (sampled from Seed 2: $27$ \texttt{franka\_hand}, $31$ \texttt{robotiq\_2f85}, $3$ \texttt{so\_arm\_jaw}, $14$ \texttt{finray\_tpu}, $0$ \texttt{digit\_gel} slips). Bang-bang tactile clamping opens $90.7\%$ of slips but crushes $96.0\%$ of slips and $68.0\%$ of holds ($25.54$~N\,$\cdot$\,s excess impulse). Bounded proportional control driven by continuous $p_{\mathrm{slip}}$ rescues $41.3\%$ ($31/75$, $95\%$ Wilson CI $[30.9, 52.6]\%$) with \texttt{FiLM} and $40.0\%$ ($30/75$, $[29.7, 51.3]\%$) with \texttt{Concat}. Cost-aware PPO rescues $38.7\%$ ($29/75$, $[28.5, 50.0]\%$) while lowering slip crush ($24.0\%$), held crush ($13.3\%$), held false boosts ($65.3\%$), and excess impulse ($0.69$~N\,$\cdot$\,s), demonstrating a rescue-versus-damage trade-off rather than uniform dominance.
+
+\begin{table}[tbp]
+\centering
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Controller / ablation & \shortstack{Uncrushed\\rescue ($k/75$)} & \shortstack{Raw\\opened} & \shortstack{Slip\\crush} & \shortstack{Held false\\boost} & \shortstack{Held\\crush} & \shortstack{Excess impulse\\(N$\cdot$s)} \\
+\midrule
+Open-Loop Nominal & 0.0\% (0) & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.00 \\
+Bang-Bang (Tactile Shear-Lag, thr=0.25) & 0.0\% (0) & 90.7\% & 96.0\% & 68.0\% & 68.0\% & 25.54 \\
+Bang-Bang (FiLM-Fuse @ 5\% FPR) & 0.0\% (0) & 40.0\% & 62.7\% & 6.7\% & 6.7\% & 9.39 \\
+Bang-Bang (Concat @ 5\% FPR) & 0.0\% (0) & 38.7\% & 72.0\% & 4.0\% & 4.0\% & 8.72 \\
+Prop +75\% Step (FiLM-Fuse @ 5\% FPR) & 1.3\% (1) & 14.7\% & 18.7\% & 6.7\% & 6.7\% & 0.74 \\
+Prop +75\% Step (Concat @ 5\% FPR) & 0.0\% (0) & 12.0\% & 18.7\% & 4.0\% & 4.0\% & 0.57 \\
+CBF Ratio Filter (Model-Based) & 2.7\% (2) & 78.7\% & 85.3\% & 74.7\% & 74.7\% & 4.78 \\
+Cont. $p_{\mathrm{slip}}$ Prop. (FiLM, $g_{\mathrm{MLP}}{=}0$) & 41.3\% (31) & 64.0\% & 26.7\% & 73.3\% & 18.7\% & 0.82 \\
+Cont. $p_{\mathrm{slip}}$ Prop. (Concat, $g_{\mathrm{MLP}}{=}0$) & 40.0\% (30) & 62.7\% & 28.0\% & 69.3\% & 18.7\% & 0.81 \\
+PPO Reflex (No Prior Ablation) & 24.0\% (18) & 24.0\% & 0.0\% & 100.0\% & 0.0\% & 0.95 \\
+PPO Cost-Aware Reflex (LOGO-CV, Ours) & 38.7\% (29) & 54.7\% & 24.0\% & 65.3\% & 13.3\% & 0.69 \\
+\bottomrule
+\end{tabular}
+\caption{Five-fold LOGO-CV closed-loop reflex benchmark across $N{=}75$ feasible slips and $N{=}75$ holds (Seed 2). Bounded proportional control (\texttt{FiLM} or \texttt{Concat}) accounts for most uncrushed rescues, while cost-aware PPO reduces crush rates and excess impulse.}
+\label{tab:reflex}
+\end{table}
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{figures/fig3.pdf}
+\caption{\textbf{Closed-loop rescue, damage, and excess grip impulse.} (a) Uncrushed rescue rate versus mean fragile crush rate (average of slip and held crush across $N{=}75$ slips and $N{=}75$ holds). (b) Mean excess grip impulse (N\,$\cdot$\,s).}
+\label{fig:rescue}
+\end{figure}
+
+\section{Sensitivity and 3D Validation}
+\subsection{Gripper Parameter Sensitivity}
+Table~\ref{tab:sensitivity} and Figure~\ref{fig:sensitivity} vary simulated dome radius $R$ and pad stiffness $k$ from $0.5{\times}$ to $2.0{\times}$ across \texttt{franka\_hand}, \texttt{finray\_tpu}, and \texttt{digit\_gel} ($36$ episodes per condition; not physical gripper deployment). Under $2.0{\times}$ stiffness, smaller contact patches inflate held-pull shear-lag (\texttt{Tac Op. AUROC} drops to $0.260$), pushing \texttt{FiLM}'s 24-sample conformal quantile ($q{=}24/24{=}1.0$) to $\mathrm{thr}{=}0.9973$ and cutting binary catches to $8.3\%$ ($1/12$), whereas \texttt{TacWrist-Concat} retains $50.0\%$ caught ($0.854$ AUROC). Meanwhile, PPO bypasses the binary threshold via continuous $p_{\mathrm{slip}}$ modulation and achieves $7/8$ ($87.5\%$, $95\%$ CI $[52.9, 97.8]\%$, overlapping nominal $4/7{=}57.1\%$, $[25.0, 84.2]\%$).
+
+\begin{table}[tbp]
+\centering
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+\shortstack{Dome\\$R$} & \shortstack{Stiff.\\$k$} & \shortstack{Slip\\incid.} & \shortstack{Tac\\Op. AUROC} & \shortstack{FiLM\\caught @ 5\%} & \shortstack{FiLM\\Op. AUROC} & \shortstack{Concat\\caught @ 5\%} & \shortstack{Concat\\Op. AUROC} & \shortstack{PPO rescue\\($k/N$)} \\
+\midrule
+$0.5\times$ & $1.0\times$ & 14/36 & 0.351 & 21.4\% & 0.789 & 50.0\% & 0.799 & 77.8\% (7/9) \\
+$1.0\times$ & $1.0\times$ & 10/36 & 0.527 & 50.0\% & 0.835 & 40.0\% & 0.869 & 57.1\% (4/7) \\
+$2.0\times$ & $1.0\times$ & 7/36 & 0.586 & 42.9\% & 0.867 & 42.9\% & 0.926 & 50.0\% (3/6) \\
+\midrule
+$1.0\times$ & $0.5\times$ & 6/36 & 0.683 & 50.0\% & 0.972 & 33.3\% & 0.944 & 60.0\% (3/5) \\
+$1.0\times$ & $2.0\times$ & 12/36 & 0.260 & 8.3\% & 0.757 & 50.0\% & 0.854 & 87.5\% (7/8) \\
+\bottomrule
+\end{tabular}
+\caption{Simulated pad sensitivity across dome radius $R$ and stiffness $k$ ($36$ episodes/row across three grippers), comparing \texttt{FiLM}, \texttt{Concat}, and continuous PPO rescue ($k/N$ feasible slips).}
+\label{tab:sensitivity}
+\end{table}
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=0.88\linewidth]{figures/fig4a_sensitivity.pdf}
+\caption{\textbf{Simulated dome-radius and stiffness sensitivity.} Operational AUROC for tactile shear-lag, \texttt{FiLM TacWrist-Fuse}, and \texttt{TacWrist-Concat} alongside PPO uncrushed rescue across discrete $(R, k)$ perturbations.}
+\label{fig:sensitivity}
+\end{figure}
+
+\subsection{3D Lift-and-Pull Simulation}
+Table~\ref{tab:three-d} and Figure~\ref{fig:three-d} report 60 randomized 3D 4-DoF simulated episodes ($30$ vertical lift \texttt{compliant\_lift\_3d}, $30$ lateral pull \texttt{friction\_pull\_3d}; $34$ slips, $26$ held, $7$ zero-slip held) using 32 dome-curved taxels and a six-axis wrist F/T sensor. Tactile shear-lag yields $1.000$ zero-slip AUROC and $0.678$ operational AUROC; wrist F/T yields $0.830$ operational AUROC. At $33.3$~Hz, the 3D bounded reflex increments grip position when $0.65\,\phi_{\mathrm{3D}} + 0.35\min(1.0, \|\mathbf{f}_w\|_2/\max(\sum f_{n,i}, 1.0)) > 0.48$. Under a $36$~N ceiling, bang-bang crushes $34/34$ slips ($100.0\%$, CI $[89.8, 100.0]\%$) and $20/26$ holds ($76.9\%$, $[57.9, 89.0]\%$), whereas the bounded tactile-wrist reflex achieves $33/34$ uncrushed rescue ($97.1\%$, $[85.1, 99.5]\%$), $1/34$ slip crush ($2.9\%$, $[0.5, 14.9]\%$), and $0/26$ held crush ($0.0\%$, $[0.0, 12.9]\%$). This illustrates bounded reflex control in 3D without testing transfer of the trained 1-DoF PPO checkpoint.
+
+\begin{table}[tbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+3D metric / controller & \shortstack{Uncrushed\\rescue ($k/34$)} & \shortstack{Slip\\crush ($k/34$)} & \shortstack{Held\\crush ($k/26$)} & \shortstack{Tactile ZS\\AUROC} & \shortstack{Tactile Op.\\AUROC} & \shortstack{Wrist Op.\\AUROC} \\
+\midrule
+3D Open-Loop Nominal & 0.0\% (0) & 0.0\% (0) & 0.0\% (0) & 1.000 & 0.678 & 0.830 \\
+3D Bang-Bang Reflex & 0.0\% (0) & 100.0\% (34) & 76.9\% (20) & -- & -- & -- \\
+3D Bounded TacWrist Reflex & 97.1\% (33) & 2.9\% (1) & 0.0\% (0) & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Separate 3D 4-DoF MuJoCo simulation ($60$ randomized lift-and-pull episodes: $34$ slips, $26$ held). Dashes indicate detection AUROC is scored on the open-loop trajectories.}
+\label{tab:three-d}
+\end{table}
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=0.78\linewidth]{figures/fig4b_3d_sim.pdf}
+\caption{\textbf{Separate 3D 4-DoF lift-and-pull controller comparison.} Bounded tactile-wrist actuation rescues $33/34$ slips ($97.1\%$) while avoiding the $76.9\%$ held-object crush rate of bang-bang clamping.}
+\label{fig:three-d}
+\end{figure}
+
+\section{De-Collinearized Multi-Seed Benchmark and 3D Transfer}
+To evaluate cross-gripper fusion cleanly without the $x_{11}{=}0.5\,x_8$ collinearity and single-seed PPO limitation of the exploratory 2,800-episode benchmark, our primary multi-seed benchmark uses a de-collinearized $15$-feature representation ($9$ tactile channels $[0..7,11]$ including normalized grip command, plus $6$ wrist channels $[8..10,12..14]$) across $1{,}120$ Stage-1 runs ($280$ Stribeck train, $140$ Stribeck val, $420$ Stribeck test; $140$ Coulomb val, $140$ Coulomb test), physical domain randomization ($\mathrm{mass\_scale}\sim\mathcal{U}(0.75,1.25)$, $\mu_{\mathrm{rand}}\sim\mathcal{U}(0.80,1.20)$, $\mathrm{stribeck\_ratio}\sim\mathrm{clip}(0.70\,\mathcal{U}(0.80,1.20),0.45,0.92)$, $k_{\mathrm{scale}}\sim\mathcal{U}(0.75,1.25)$, pull speed $v\sim 0.18\,\mathcal{U}(0.80,1.20)$, sensor delay $\{0..3\}$~ms, and drift/bias perturbations), $3$-seed PPO training (seeds $101, 202, 303$), and an $80$-episode 3D zero-shot transfer test. In all leave-one-gripper-out cross-validation (LOGO-CV) folds, training, calibration, validation, and test splits are strictly gripper-disjoint. On Stribeck test pulls ($N{=}420$), heuristic tactile shear-lag attains $0.563$ operational AUROC ($0.584$ on Coulomb $N{=}140$; $0.640$ on the initial 2,800-episode Stribeck suite).
+
+\textbf{Paired Detection Success, Lead Time, and Conformal Calibration (Figures~\ref{fig:v4-lead}--\ref{fig:v4-det}, Table~\ref{tab:cal-fpr}).} On the Stribeck test split ($231$ slips, $189$ holds) at $5\%$ target FPR, \texttt{FiLM TacWrist-Fuse} and \texttt{TacWrist-Concat} reach nearly identical operational AUROC ($0.9112$ vs.\ $0.9079$, compared to $0.8751$ for \texttt{Tac-TCN} and $0.8367$ for \texttt{Wrist-TCN}), yet \texttt{FiLM} catches $64.07\%$ of failures ($148/231$, $95\%$ CI $[57.70, 69.98]\%$, $58.0$~ms median warning) versus $45.45\%$ ($105/231$) for concatenation. On paired detection outcomes across the $231$ failures, $93$ are caught by both, $55$ exclusively by \texttt{FiLM}, $12$ exclusively by concatenation, and $71$ by neither, yielding an exact two-sided McNemar $p{=}1.03{\times}10^{-7}$ and a $+18.61$ percentage-point paired catch-rate gain ($95\%$ Wald CI $[12.10, 25.13]$~pp; episode-level predictions are not saved in the aggregate output for a scenario-level cluster bootstrap). Meanwhile, paired warning lead times on the $93$ jointly caught failures show no statistically significant difference ($+2.0$~ms median difference, $95\%$ CI $[-2.0, 6.0]$~ms, Wilcoxon $p{=}0.631$), whereas \texttt{FiLM} leads \texttt{Tac-TCN} ($+6.5$~ms, $p{=}4.1{\times}10^{-5}$) and \texttt{Wrist-TCN} ($+8.0$~ms, $p{=}0.011$). At $1\%$ target FPR, \texttt{FiLM} catches $46.75\%$ vs.\ $17.75\%$ for concatenation, and under Coulomb contact ($\alpha{=}1.00$), \texttt{FiLM} reaches $0.9311$ AUROC and $51.79\%$ caught (vs.\ $0.9290$ and $46.43\%$).
+
+For conformal calibration, each LOGO fold computes the threshold from the episode-level maximum nonconformity score ($\max_t s_t$) across held pulls of the $4$ non-test grippers in the $140$-episode validation split using quantile $\lceil (1-\alpha)(n+1) \rceil / n$. Because test episodes come from a held-out fifth gripper with distinct stiffness, dome radius, and friction, cross-gripper distribution shift violates conformal exchangeability and finite-sample calibration ($n{\approx}45$--$55$ held pulls/fold) underestimates the tail: realized test FPRs exceed nominal targets ($9.52\%$ for \texttt{FiLM} and $11.11\%$ for concatenation at $5\%$ target; $4.23\%$ and $4.76\%$ at $1\%$ target; Table~\ref{tab:cal-fpr}). Nominal FPR control is therefore not achieved under cross-gripper shift. (Per-episode raw scores are not stored in the aggregate JSON to interpolate retrospective matched empirical-FPR ROC points.) Note also that the Stribeck catch-rate ranking reversed relative to the exploratory benchmark (\texttt{FiLM} $51.7\%$ vs.\ \texttt{Concat} $53.4\%$ $\to$ $64.07\%$ vs.\ $45.45\%$); because five factors changed simultaneously (feature de-collinearization, physical randomization, gripper-disjoint calibration, model initialization, and the $280/140/420$ split), this reversal cannot be causally attributed to any single change.
+
+\begin{table}[tbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & Target FPR & Realized FPR & Catch Rate & Recall $\ge 25$~ms & Recall $\ge 50$~ms \\
+\midrule
+\texttt{FiLM TacWrist-Fuse} & 1\% & 4.23\% & 46.75\% & 35.06\% & 22.08\% \\
+\texttt{TacWrist-Concat}    & 1\% & 4.76\% & 17.75\% & 13.85\% & 6.93\% \\
+\texttt{Tac-TCN}            & 1\% & 1.06\% & 5.19\%  & 3.90\%  & 2.60\% \\
+\texttt{Wrist-TCN}          & 1\% & 6.35\% & 25.97\% & 19.48\% & 16.45\% \\
+\midrule
+\texttt{FiLM TacWrist-Fuse} & 5\% & 9.52\% & 64.07\% & 52.38\% & 38.96\% \\
+\texttt{TacWrist-Concat}    & 5\% & 11.11\% & 45.45\% & 38.53\% & 28.14\% \\
+\texttt{Tac-TCN}            & 5\% & 5.82\% & 36.80\% & 28.14\% & 18.61\% \\
+\texttt{Wrist-TCN}          & 5\% & 6.88\% & 41.99\% & 34.63\% & 29.00\% \\
+\midrule
+\texttt{FiLM TacWrist-Fuse} & 10\% & 14.81\% & 73.59\% & 60.61\% & 48.48\% \\
+\texttt{TacWrist-Concat}    & 10\% & 16.40\% & 70.56\% & 60.17\% & 48.92\% \\
+\bottomrule
+\end{tabular}
+\caption{Gripper-disjoint conformal calibration targets versus realized test-set FPRs, catch rates, and lead-time recall on the Stribeck test split ($231$ slips, $189$ holds). Realized FPRs exceed nominal targets due to cross-gripper distribution shift.}
+\label{tab:cal-fpr}
+\end{table}
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=0.92\linewidth]{figures/fig1_recall_at_lead_time.pdf}
+\caption{\textbf{Recall at Minimum Warning Lead Time ($\ge 10$--$100$~ms).} With the de-collinearized $15$-feature split at $5\%$ target disjoint FPR, \texttt{FiLM TacWrist-Fuse} achieves higher recall across all lead-time horizons than concatenation and unimodal TCNs.}
+\label{fig:v4-lead}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=0.92\linewidth]{figures/fig2_detector_comparison.pdf}
+\caption{\textbf{Cross-Gripper Detector Comparison.} (a) Pre-loss failures caught at $5\%$ target disjoint FPR with $95\%$ Wilson CIs and operational AUROC on the Stribeck randomized test ($N{=}420$). (b) Operational pre-loss AUROC across Coulomb ($\mu_k{=}\mu_s$) versus Stribeck ($\mu_k{\approx}0.7\,\mu_s$) contact regimes.}
+\label{fig:v4-det}
+\end{figure}
+
+\textbf{Three-Seed Cost-Aware Reflex and 3D Zero-Shot Transfer (Figures~\ref{fig:v4-reflex}--\ref{fig:v4-3d}).} Each PPO seed ($101, 202, 303$) trains for $8$ iterations on balanced minibatches from the $4$ non-test grippers' training split and selects checkpoints strictly on a separate validation pool ($8$ feasible slips + $8$ safe holds from `val\_runs` of the $4$ non-test grippers), with zero test-scenario tuning. On the expanded closed-loop suite ($320$ slips, $173$ holds per seed), continuous $p_{\mathrm{slip}}$ proportional control rescues $46.56\%$ (\texttt{FiLM}) and $45.31\%$ (\texttt{Concat}) with $11.88\%$--$12.19\%$ slip crush and $6.36\%$--$10.40\%$ held crush. Across the three PPO seeds evaluating the same $320$ scenarios, cost-aware PPO rescues $43.13\pm 1.55\%$ uncrushed (per-seed values $42.19\%$, $45.31\%$, $41.88\%$; single-seed $N{=}320$ Wilson CIs span $[36.6, 50.8]\%$; episode-level arrays are not saved for a crossed scenario$\times$seed bootstrap, so pooling $960$ trials would understate scenario correlation) while cutting slip crush to $6.36\pm 0.39\%$ (range $5.94\%$--$6.88\%$), held crush to $6.55\pm 0.72\%$, and excess impulse to $0.552$~N\,$\cdot$\,s ($0.545$--$0.559$~N\,$\cdot$\,s). Because the closed-loop suite expanded from $75$ to $320$ scenarios, cross-version differences relative to Section~4.2 ($38.7\% \to 43.13\%$) reflect both benchmark and training changes.
+
+For 3D transfer across $80$ randomized 4-DoF episodes ($43$ slips, $37$ holds), we deploy the seed-$101$ 5-fold LOGO-CV PPO and \texttt{FiLM} ensembles zero-shot without retraining, weight updates, or threshold/gain adjustments: $32$ 3D taxels ($4{\times}4$ per finger) and tared pull-axis wrist F/T feed the same $15$-D feature extractor at $1$~kHz alongside the $2$-D normalized grip-headroom state, and the dead-zoned 1-DoF reflex output $\max(0, u-0.30)/0.70$ maps monotonically to bounded 3D gripper position targets. Zero-shot \texttt{FiLM} reaches $0.9824$ operational AUROC, and both bounded proportional reflex and zero-shot PPO rescue $43/43$ slips ($100.0\%$, CI $[91.8, 100.0]\%$) with $0.0\%$ crush (vs.\ $100.0\%$ slip crush and $35.14\%$ held crush for bang-bang clamping). This $100\%$ tie reflects a benchmark ceiling effect across $43$ failures that prevents establishing controller superiority on 3D rescue, while PPO's $83.78\%$ held false-boost rate (vs.\ $35.14\%$ for proportional) exposes substantial over-triggering under 3D domain shift. Both 1-DoF and 3D evaluations remain simulation-only.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=0.92\linewidth]{figures/fig3_closed_loop_reflex.pdf}
+\caption{\textbf{Closed-Loop Reflex Trade-Offs ($3$-Seed PPO, $320$ Slips / $173$ Holds).} (a) Balanced 5-gripper rescue, crush, and false-boost rates; cost-aware PPO cuts slip crush from $11.88\%$ to $6.36\pm 0.39\%$ while retaining $43.13\pm 1.55\%$ rescue. (b) Per-gripper zero-shot LOGO-CV uncrushed rescue rates.}
+\label{fig:v4-reflex}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=0.92\linewidth]{figures/fig4_zero_shot_3d_transfer.pdf}
+\caption{\textbf{Zero-Shot 3D Transfer ($80$ Episodes: $43$ Slips, $37$ Holds).} Both bounded proportional control and zero-shot 1-DoF PPO rescue $43/43$ slips ($100\%$) with $0\%$ crush (ceiling effect), while PPO incurs an $83.78\%$ held false-boost rate.}
+\label{fig:v4-3d}
+\end{figure}
+
+\FloatBarrier
+\section{Related Work}
+\paragraph{Tactile slip sensing.} Prior work detects slip from BioTac measurements \citep{r1} or optical tactile deformation in GelSight, GelSlim, and DIGIT \citep{r4,r2,r3}. Local shear motion can precede gross loss, yet the same local motion often occurs during safe dynamic pulls. We normalize local shear and wrist features by grip or pull load to compare detectors across gripper geometries and actuation scales.
+
+\paragraph{Multimodal tactile-force learning and simulation.} ForceVLA integrates force measurements into an embodied policy \citep{r5}; recent work studies GPU tactile simulation, tactile reinforcement learning, portable visuo-tactile grippers, and general visuo-tactile representations \citep{r6,r8,r9,r10}. We use controlled Stribeck and Coulomb contact regimes and held-out-gripper evaluation to isolate the interaction of tactile and wrist cues.
+
+\paragraph{Cost-aware grip control.} Prior grip controllers use tactile indicators \citep{r1} or learned slip predictions \citep{r11}, while safety-filtered control can use control barrier functions \citep{r12}. Our closed-loop benchmark scores uncrushed rescue alongside crush rate and excess impulse, using a matched bounded proportional reflex to separate the actuation law from the learned PPO correction \citep{r14}.
+
+\section{Conclusion and Discussion}
+\textbf{Limitations.} All experiments are simulations: Gaussian sensor noise, velocity weakening, and a $5$~ms reflex step approximate physical dynamics but omit elastomer hysteresis, optical-marker drift, and asynchronous sensing. Furthermore, the primary Stage-1 suite uses deterministic physics across seeds 0--4 and includes a physically unholdable low-force jaw (\texttt{so\_arm\_jaw}); while the de-collinearized multi-seed suite resolves feature collinearity, adds 3-seed PPO training, and demonstrates zero-shot 3D transfer of the 1-DoF PPO checkpoint, physical gripper evaluations remain important next steps.
+
+\textbf{Conclusion.} Evaluating slip detectors only against zero-slip holds masks false alarms from benign micro-slip. Across our MuJoCo benchmarks, multimodal tactile-wrist fusion outperforms unimodal encoders; on the de-collinearized 15-feature split, \texttt{FiLM TacWrist-Fuse} and \texttt{TacWrist-Concat} reach nearly identical Stribeck AUROC ($0.9112$ vs.\ $0.9079$), yet \texttt{FiLM} achieves substantially higher operational catch rates at $5\%$ ($64.07\%$ vs.\ $45.45\%$) and $1\%$ ($46.75\%$ vs.\ $17.75\%$) target FPRs. In closed-loop control, a bounded proportional reflex accounts for most uncrushed rescues ($46.56\%$), while three-seed cost-aware PPO cuts slip crush nearly in half ($6.36\%$ vs.\ $11.88\%$) and lowers excess impulse ($0.552$~N\,$\cdot$\,s), transferring zero-shot to 3D with $100\%$ rescue ($43/43$) alongside an $83.78\%$ held false-boost rate that warrants harder 3D stress testing and physical gripper validation.
+
+\begin{thebibliography}{14}
+
+\bibitem{r1}
+Su, Z., Hausman, K., Chebotar, Y., Molchanov, A., Loeb, G.~E., Sukhatme, G.~S., \& Schaal, S. (2015).
+Force estimation and slip detection/classification for grip control using a biomimetic tactile sensor.
+\emph{Humanoids}.
+
+\bibitem{r2}
+Dong, S., Ma, D., Donlon, E., \& Rodriguez, A. (2019).
+Maintaining grasps within slipping bounds by monitoring incipient slip.
+\emph{ICRA}.
+
+\bibitem{r3}
+Lambeta, M., Chou, P.-W., Tian, S., Yang, B., Maloon, B., Most, V.~R., Stroud, D., Santos, R., Byagowi, A., Kammerer, G., Jayaraman, D., \& Calandra, R. (2020).
+DIGIT: A novel design for a low-cost compact high-resolution tactile sensor with application to in-hand manipulation.
+\emph{IEEE RA-L}.
+
+\bibitem{r4}
+Yuan, W., Dong, S., \& Adelson, E.~H. (2017).
+GelSight: High-resolution robot tactile sensors for estimating geometry and force.
+\emph{Sensors}.
+
+\bibitem{r5}
+Yu, J., Liu, H., Yu, Q., Ren, J., Hao, C., Ding, H., Huang, G., Huang, G., Song, Y., Cai, P., Zhang, W., \& Lu, C. (2025).
+ForceVLA: Enhancing VLA models with a force-aware MoE for contact-rich manipulation.
+\emph{NeurIPS}.
+
+\bibitem{r6}
+Li, Y., Du, W., Yu, C., Li, P., Zhao, Z., Liu, T., Jiang, C., Zhu, Y., \& Huang, S. (2025).
+Taccel: Scaling up vision-based tactile robotics via high-performance GPU simulation.
+\emph{NeurIPS}.
+
+\bibitem{r7}
+Todorov, E., Erez, T., \& Tassa, Y. (2012).
+MuJoCo: A physics engine for model-based control.
+\emph{IROS}.
+
+\bibitem{r8}
+Miller, E., McInroe, T., Abel, D., Mac Aodha, O., \& Vijayakumar, S. (2025).
+Enhancing tactile-based reinforcement learning for robotic control.
+\emph{NeurIPS}.
+
+\bibitem{r9}
+Zhu, X., Huang, B., \& Li, Y. (2025).
+Touch in the wild: Learning fine-grained manipulation with a portable visuo-tactile gripper.
+\emph{NeurIPS}.
+
+\bibitem{r10}
+Xie, Y., Li, M., Li, S., Li, X., Chen, G., Ma, F., Yu, F.~R., \& Ding, W. (2025).
+Universal visuo-tactile video understanding for embodied interaction.
+\emph{NeurIPS}.
+
+\bibitem{r11}
+Veiga, F., Peters, J., \& Hermans, T. (2018).
+Grip stabilization of novel objects using slip prediction.
+\emph{IEEE Trans.\ Haptics}.
+
+\bibitem{r12}
+Ames, A.~D., Coogan, S., Egerstedt, M., Notomista, G., Sreenath, K., \& Tabuada, P. (2019).
+Control barrier functions: Theory and applications.
+\emph{ECC}.
+
+\bibitem{r13}
+Perez, E., Strub, F., de Vries, H., Dumoulin, V., \& Courville, A. (2018).
+FiLM: Visual reasoning with a general conditioning layer.
+\emph{AAAI}.
+
+\bibitem{r14}
+Schulman, J., Wolski, F., Dhariwal, P., Radford, A., \& Klimov, O. (2017).
+Proximal policy optimization algorithms.
+\emph{arXiv:1707.06347}.
+
+\end{thebibliography}
+
+\end{document}

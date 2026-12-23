@@ -1,0 +1,5360 @@
+{
+  "version": "v4",
+  "total_elapsed_s": 9714.6,
+  "feature_names": [
+    "tac_lag_max",
+    "tac_lag_mean",
+    "tac_p90_norm",
+    "tac_p10_norm",
+    "tac_spread",
+    "tac_cv_max",
+    "tac_load_norm",
+    "tac_asym",
+    "wrist_force_grip_ratio",
+    "wrist_df_dt_norm",
+    "wrist_bpf_norm",
+    "grip_cmd_norm",
+    "wrist_hp_resid_norm",
+    "wrist_ema_vib_ratio",
+    "wrist_df_neg_norm"
+  ],
+  "tac_channels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    11
+  ],
+  "wri_channels": [
+    8,
+    9,
+    10,
+    12,
+    13,
+    14
+  ],
+  "dataset_summary": {
+    "total_stage1_runs": 1120,
+    "stribeck_train": 280,
+    "stribeck_val": 140,
+    "stribeck_test": 420,
+    "coulomb_val": 140,
+    "coulomb_test": 140
+  },
+  "calibrated_roc_table": [
+    {
+      "detector": "wrist_drop_legacy",
+      "target_fpr": 0.01,
+      "caught_pct": 0.0,
+      "caught_ci95": [
+        0.0,
+        1.64
+      ],
+      "n_caught": 0,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 0.0,
+      "warning_p10_ms": 0.0,
+      "warning_p90_ms": 0.0,
+      "fpr_all_held_pct": 4.76,
+      "fpr_all_held_ci95": [
+        2.53,
+        8.8
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.0372,
+      "auroc_vs_zeroslip": 0.0,
+      "auprc_preloss": 0.3559,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_25ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_50ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_75ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 1.3296,
+        "robotiq_2f85": 1.3296,
+        "so_arm_jaw": 1.3296,
+        "finray_tpu": 1.2655,
+        "digit_gel": 1.3296
+      }
+    },
+    {
+      "detector": "wrist_hp_jerk",
+      "target_fpr": 0.01,
+      "caught_pct": 0.0,
+      "caught_ci95": [
+        0.0,
+        1.64
+      ],
+      "n_caught": 0,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 0.0,
+      "warning_p10_ms": 0.0,
+      "warning_p90_ms": 0.0,
+      "fpr_all_held_pct": 2.65,
+      "fpr_all_held_ci95": [
+        1.14,
+        6.04
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.2293,
+      "auroc_vs_zeroslip": 0.1763,
+      "auprc_preloss": 0.4019,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_25ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_50ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_75ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.5206,
+        "robotiq_2f85": 0.5206,
+        "so_arm_jaw": 0.5206,
+        "finray_tpu": 0.2843,
+        "digit_gel": 0.5206
+      }
+    },
+    {
+      "detector": "wrist_ema_vib",
+      "target_fpr": 0.01,
+      "caught_pct": 0.0,
+      "caught_ci95": [
+        0.0,
+        1.64
+      ],
+      "n_caught": 0,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 0.0,
+      "warning_p10_ms": 0.0,
+      "warning_p90_ms": 0.0,
+      "fpr_all_held_pct": 3.7,
+      "fpr_all_held_ci95": [
+        1.81,
+        7.45
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.3512,
+      "auroc_vs_zeroslip": 0.3007,
+      "auprc_preloss": 0.4496,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_25ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_50ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_75ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.507,
+        "robotiq_2f85": 0.507,
+        "so_arm_jaw": 0.507,
+        "finray_tpu": 0.092,
+        "digit_gel": 0.507
+      }
+    },
+    {
+      "detector": "wrist_grip_ratio",
+      "target_fpr": 0.01,
+      "caught_pct": 2.6,
+      "caught_ci95": [
+        1.2,
+        5.55
+      ],
+      "n_caught": 6,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 6.0,
+      "warning_p10_ms": 1.5,
+      "warning_p90_ms": 8.0,
+      "fpr_all_held_pct": 0.0,
+      "fpr_all_held_ci95": [
+        0.0,
+        1.99
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.7215,
+      "auroc_vs_zeroslip": 0.7426,
+      "auprc_preloss": 0.7204,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_25ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_50ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_75ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 1.8445,
+        "robotiq_2f85": 1.8445,
+        "so_arm_jaw": 1.8445,
+        "finray_tpu": 1.5459,
+        "digit_gel": 1.8445
+      }
+    },
+    {
+      "detector": "tactile_shear_lag",
+      "target_fpr": 0.01,
+      "caught_pct": 0.0,
+      "caught_ci95": [
+        0.0,
+        1.64
+      ],
+      "n_caught": 0,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 0.0,
+      "warning_p10_ms": 0.0,
+      "warning_p90_ms": 0.0,
+      "fpr_all_held_pct": 3.17,
+      "fpr_all_held_ci95": [
+        1.46,
+        6.75
+      ],
+      "fpr_no_slip_pct": 27.27,
+      "auroc_preloss": 0.5627,
+      "auroc_vs_zeroslip": 0.5789,
+      "auprc_preloss": 0.5242,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_25ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_50ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_75ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.988,
+        "robotiq_2f85": 0.9714,
+        "so_arm_jaw": 0.988,
+        "finray_tpu": 0.988,
+        "digit_gel": 0.988
+      }
+    },
+    {
+      "detector": "wrist_tcn",
+      "target_fpr": 0.01,
+      "caught_pct": 25.97,
+      "caught_ci95": [
+        20.75,
+        31.99
+      ],
+      "n_caught": 60,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 58.0,
+      "warning_p10_ms": 10.9,
+      "warning_p90_ms": 79.8,
+      "fpr_all_held_pct": 6.35,
+      "fpr_all_held_ci95": [
+        3.67,
+        10.77
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.8367,
+      "auroc_vs_zeroslip": 0.9327,
+      "auprc_preloss": 0.8176,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 23.81,
+          "k": 55,
+          "n": 231,
+          "ci95": [
+            18.77,
+            29.7
+          ]
+        },
+        "ge_25ms": {
+          "pct": 19.48,
+          "k": 45,
+          "n": 231,
+          "ci95": [
+            14.89,
+            25.07
+          ]
+        },
+        "ge_50ms": {
+          "pct": 16.45,
+          "k": 38,
+          "n": 231,
+          "ci95": [
+            12.23,
+            21.77
+          ]
+        },
+        "ge_75ms": {
+          "pct": 3.9,
+          "k": 9,
+          "n": 231,
+          "ci95": [
+            2.06,
+            7.24
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.9748,
+        "robotiq_2f85": 0.9862,
+        "so_arm_jaw": 0.9862,
+        "finray_tpu": 0.9862,
+        "digit_gel": 0.9862
+      }
+    },
+    {
+      "detector": "tac_tcn",
+      "target_fpr": 0.01,
+      "caught_pct": 5.19,
+      "caught_ci95": [
+        3.0,
+        8.86
+      ],
+      "n_caught": 12,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 51.0,
+      "warning_p10_ms": 20.1,
+      "warning_p90_ms": 79.3,
+      "fpr_all_held_pct": 1.06,
+      "fpr_all_held_ci95": [
+        0.29,
+        3.78
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.8751,
+      "auroc_vs_zeroslip": 0.9866,
+      "auprc_preloss": 0.847,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 4.76,
+          "k": 11,
+          "n": 231,
+          "ci95": [
+            2.68,
+            8.32
+          ]
+        },
+        "ge_25ms": {
+          "pct": 3.9,
+          "k": 9,
+          "n": 231,
+          "ci95": [
+            2.06,
+            7.24
+          ]
+        },
+        "ge_50ms": {
+          "pct": 2.6,
+          "k": 6,
+          "n": 231,
+          "ci95": [
+            1.2,
+            5.55
+          ]
+        },
+        "ge_75ms": {
+          "pct": 0.87,
+          "k": 2,
+          "n": 231,
+          "ci95": [
+            0.24,
+            3.1
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.43,
+          "k": 1,
+          "n": 231,
+          "ci95": [
+            0.08,
+            2.41
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.9952,
+        "robotiq_2f85": 0.9977,
+        "so_arm_jaw": 0.9977,
+        "finray_tpu": 0.9977,
+        "digit_gel": 0.9977
+      }
+    },
+    {
+      "detector": "tacwrist_concat_tcn",
+      "target_fpr": 0.01,
+      "caught_pct": 17.75,
+      "caught_ci95": [
+        13.36,
+        23.19
+      ],
+      "n_caught": 41,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 35.0,
+      "warning_p10_ms": 18.0,
+      "warning_p90_ms": 95.0,
+      "fpr_all_held_pct": 4.76,
+      "fpr_all_held_ci95": [
+        2.53,
+        8.8
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.9079,
+      "auroc_vs_zeroslip": 0.9803,
+      "auprc_preloss": 0.9002,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 16.45,
+          "k": 38,
+          "n": 231,
+          "ci95": [
+            12.23,
+            21.77
+          ]
+        },
+        "ge_25ms": {
+          "pct": 13.85,
+          "k": 32,
+          "n": 231,
+          "ci95": [
+            9.99,
+            18.9
+          ]
+        },
+        "ge_50ms": {
+          "pct": 6.93,
+          "k": 16,
+          "n": 231,
+          "ci95": [
+            4.31,
+            10.95
+          ]
+        },
+        "ge_75ms": {
+          "pct": 3.9,
+          "k": 9,
+          "n": 231,
+          "ci95": [
+            2.06,
+            7.24
+          ]
+        },
+        "ge_100ms": {
+          "pct": 1.3,
+          "k": 3,
+          "n": 231,
+          "ci95": [
+            0.44,
+            3.75
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.9979,
+        "robotiq_2f85": 0.9979,
+        "so_arm_jaw": 0.9979,
+        "finray_tpu": 0.9942,
+        "digit_gel": 0.9979
+      }
+    },
+    {
+      "detector": "tacwrist_film_fuse",
+      "target_fpr": 0.01,
+      "caught_pct": 46.75,
+      "caught_ci95": [
+        40.42,
+        53.19
+      ],
+      "n_caught": 108,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 47.5,
+      "warning_p10_ms": 7.7,
+      "warning_p90_ms": 89.0,
+      "fpr_all_held_pct": 4.23,
+      "fpr_all_held_ci95": [
+        2.16,
+        8.13
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.9112,
+      "auroc_vs_zeroslip": 0.9799,
+      "auprc_preloss": 0.9155,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 40.69,
+          "k": 94,
+          "n": 231,
+          "ci95": [
+            34.56,
+            47.13
+          ]
+        },
+        "ge_25ms": {
+          "pct": 35.06,
+          "k": 81,
+          "n": 231,
+          "ci95": [
+            29.2,
+            41.42
+          ]
+        },
+        "ge_50ms": {
+          "pct": 22.08,
+          "k": 51,
+          "n": 231,
+          "ci95": [
+            17.21,
+            27.86
+          ]
+        },
+        "ge_75ms": {
+          "pct": 9.09,
+          "k": 21,
+          "n": 231,
+          "ci95": [
+            6.02,
+            13.5
+          ]
+        },
+        "ge_100ms": {
+          "pct": 3.03,
+          "k": 7,
+          "n": 231,
+          "ci95": [
+            1.48,
+            6.12
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.9924,
+        "robotiq_2f85": 0.9956,
+        "so_arm_jaw": 0.9956,
+        "finray_tpu": 0.9956,
+        "digit_gel": 0.9956
+      }
+    },
+    {
+      "detector": "wrist_drop_legacy",
+      "target_fpr": 0.05,
+      "caught_pct": 0.0,
+      "caught_ci95": [
+        0.0,
+        1.64
+      ],
+      "n_caught": 0,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 0.0,
+      "warning_p10_ms": 0.0,
+      "warning_p90_ms": 0.0,
+      "fpr_all_held_pct": 5.29,
+      "fpr_all_held_ci95": [
+        2.9,
+        9.46
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.0372,
+      "auroc_vs_zeroslip": 0.0,
+      "auprc_preloss": 0.3559,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_25ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_50ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_75ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 1.292,
+        "robotiq_2f85": 1.292,
+        "so_arm_jaw": 1.2817,
+        "finray_tpu": 1.2565,
+        "digit_gel": 1.292
+      }
+    },
+    {
+      "detector": "wrist_hp_jerk",
+      "target_fpr": 0.05,
+      "caught_pct": 0.87,
+      "caught_ci95": [
+        0.24,
+        3.1
+      ],
+      "n_caught": 2,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 62.5,
+      "warning_p10_ms": 44.5,
+      "warning_p90_ms": 80.5,
+      "fpr_all_held_pct": 5.82,
+      "fpr_all_held_ci95": [
+        3.28,
+        10.12
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.2293,
+      "auroc_vs_zeroslip": 0.1763,
+      "auprc_preloss": 0.4019,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 0.87,
+          "k": 2,
+          "n": 231,
+          "ci95": [
+            0.24,
+            3.1
+          ]
+        },
+        "ge_25ms": {
+          "pct": 0.87,
+          "k": 2,
+          "n": 231,
+          "ci95": [
+            0.24,
+            3.1
+          ]
+        },
+        "ge_50ms": {
+          "pct": 0.43,
+          "k": 1,
+          "n": 231,
+          "ci95": [
+            0.08,
+            2.41
+          ]
+        },
+        "ge_75ms": {
+          "pct": 0.43,
+          "k": 1,
+          "n": 231,
+          "ci95": [
+            0.08,
+            2.41
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.2928,
+        "robotiq_2f85": 0.2927,
+        "so_arm_jaw": 0.2844,
+        "finray_tpu": 0.2782,
+        "digit_gel": 0.2928
+      }
+    },
+    {
+      "detector": "wrist_ema_vib",
+      "target_fpr": 0.05,
+      "caught_pct": 0.0,
+      "caught_ci95": [
+        0.0,
+        1.64
+      ],
+      "n_caught": 0,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 0.0,
+      "warning_p10_ms": 0.0,
+      "warning_p90_ms": 0.0,
+      "fpr_all_held_pct": 6.35,
+      "fpr_all_held_ci95": [
+        3.67,
+        10.77
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.3512,
+      "auroc_vs_zeroslip": 0.3007,
+      "auprc_preloss": 0.4496,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_25ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_50ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_75ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.0907,
+        "robotiq_2f85": 0.1005,
+        "so_arm_jaw": 0.0821,
+        "finray_tpu": 0.082,
+        "digit_gel": 0.1006
+      }
+    },
+    {
+      "detector": "wrist_grip_ratio",
+      "target_fpr": 0.05,
+      "caught_pct": 9.09,
+      "caught_ci95": [
+        6.02,
+        13.5
+      ],
+      "n_caught": 21,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 15.0,
+      "warning_p10_ms": 7.0,
+      "warning_p90_ms": 89.0,
+      "fpr_all_held_pct": 4.76,
+      "fpr_all_held_ci95": [
+        2.53,
+        8.8
+      ],
+      "fpr_no_slip_pct": 9.09,
+      "auroc_preloss": 0.7215,
+      "auroc_vs_zeroslip": 0.7426,
+      "auprc_preloss": 0.7204,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 6.93,
+          "k": 16,
+          "n": 231,
+          "ci95": [
+            4.31,
+            10.95
+          ]
+        },
+        "ge_25ms": {
+          "pct": 3.9,
+          "k": 9,
+          "n": 231,
+          "ci95": [
+            2.06,
+            7.24
+          ]
+        },
+        "ge_50ms": {
+          "pct": 3.03,
+          "k": 7,
+          "n": 231,
+          "ci95": [
+            1.48,
+            6.12
+          ]
+        },
+        "ge_75ms": {
+          "pct": 1.73,
+          "k": 4,
+          "n": 231,
+          "ci95": [
+            0.68,
+            4.37
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.87,
+          "k": 2,
+          "n": 231,
+          "ci95": [
+            0.24,
+            3.1
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 1.3265,
+        "robotiq_2f85": 1.552,
+        "so_arm_jaw": 1.2241,
+        "finray_tpu": 1.3208,
+        "digit_gel": 1.5521
+      }
+    },
+    {
+      "detector": "tactile_shear_lag",
+      "target_fpr": 0.05,
+      "caught_pct": 0.0,
+      "caught_ci95": [
+        0.0,
+        1.64
+      ],
+      "n_caught": 0,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 0.0,
+      "warning_p10_ms": 0.0,
+      "warning_p90_ms": 0.0,
+      "fpr_all_held_pct": 5.82,
+      "fpr_all_held_ci95": [
+        3.28,
+        10.12
+      ],
+      "fpr_no_slip_pct": 36.36,
+      "auroc_preloss": 0.5627,
+      "auroc_vs_zeroslip": 0.5789,
+      "auprc_preloss": 0.5242,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_25ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_50ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_75ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.9717,
+        "robotiq_2f85": 0.9692,
+        "so_arm_jaw": 0.9692,
+        "finray_tpu": 0.9696,
+        "digit_gel": 0.9717
+      }
+    },
+    {
+      "detector": "wrist_tcn",
+      "target_fpr": 0.05,
+      "caught_pct": 41.99,
+      "caught_ci95": [
+        35.81,
+        48.44
+      ],
+      "n_caught": 97,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 60.0,
+      "warning_p10_ms": 17.6,
+      "warning_p90_ms": 89.0,
+      "fpr_all_held_pct": 6.88,
+      "fpr_all_held_ci95": [
+        4.06,
+        11.41
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.8367,
+      "auroc_vs_zeroslip": 0.9327,
+      "auprc_preloss": 0.8176,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 40.26,
+          "k": 93,
+          "n": 231,
+          "ci95": [
+            34.14,
+            46.69
+          ]
+        },
+        "ge_25ms": {
+          "pct": 34.63,
+          "k": 80,
+          "n": 231,
+          "ci95": [
+            28.79,
+            40.97
+          ]
+        },
+        "ge_50ms": {
+          "pct": 29.0,
+          "k": 67,
+          "n": 231,
+          "ci95": [
+            23.53,
+            35.16
+          ]
+        },
+        "ge_75ms": {
+          "pct": 9.96,
+          "k": 23,
+          "n": 231,
+          "ci95": [
+            6.73,
+            14.5
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.43,
+          "k": 1,
+          "n": 231,
+          "ci95": [
+            0.08,
+            2.41
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.9517,
+        "robotiq_2f85": 0.9801,
+        "so_arm_jaw": 0.9781,
+        "finray_tpu": 0.9802,
+        "digit_gel": 0.9801
+      }
+    },
+    {
+      "detector": "tac_tcn",
+      "target_fpr": 0.05,
+      "caught_pct": 36.8,
+      "caught_ci95": [
+        30.84,
+        43.18
+      ],
+      "n_caught": 85,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 50.0,
+      "warning_p10_ms": 12.0,
+      "warning_p90_ms": 77.6,
+      "fpr_all_held_pct": 5.82,
+      "fpr_all_held_ci95": [
+        3.28,
+        10.12
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.8751,
+      "auroc_vs_zeroslip": 0.9866,
+      "auprc_preloss": 0.847,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 33.33,
+          "k": 77,
+          "n": 231,
+          "ci95": [
+            27.57,
+            39.64
+          ]
+        },
+        "ge_25ms": {
+          "pct": 28.14,
+          "k": 65,
+          "n": 231,
+          "ci95": [
+            22.73,
+            34.26
+          ]
+        },
+        "ge_50ms": {
+          "pct": 18.61,
+          "k": 43,
+          "n": 231,
+          "ci95": [
+            14.12,
+            24.13
+          ]
+        },
+        "ge_75ms": {
+          "pct": 5.63,
+          "k": 13,
+          "n": 231,
+          "ci95": [
+            3.32,
+            9.39
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.87,
+          "k": 2,
+          "n": 231,
+          "ci95": [
+            0.24,
+            3.1
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.9931,
+        "robotiq_2f85": 0.9952,
+        "so_arm_jaw": 0.9931,
+        "finray_tpu": 0.9932,
+        "digit_gel": 0.9952
+      }
+    },
+    {
+      "detector": "tacwrist_concat_tcn",
+      "target_fpr": 0.05,
+      "caught_pct": 45.45,
+      "caught_ci95": [
+        39.16,
+        51.9
+      ],
+      "n_caught": 105,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 61.0,
+      "warning_p10_ms": 20.4,
+      "warning_p90_ms": 93.2,
+      "fpr_all_held_pct": 11.11,
+      "fpr_all_held_ci95": [
+        7.38,
+        16.39
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.9079,
+      "auroc_vs_zeroslip": 0.9803,
+      "auprc_preloss": 0.9002,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 43.29,
+          "k": 100,
+          "n": 231,
+          "ci95": [
+            37.06,
+            49.74
+          ]
+        },
+        "ge_25ms": {
+          "pct": 38.53,
+          "k": 89,
+          "n": 231,
+          "ci95": [
+            32.49,
+            44.94
+          ]
+        },
+        "ge_50ms": {
+          "pct": 28.14,
+          "k": 65,
+          "n": 231,
+          "ci95": [
+            22.73,
+            34.26
+          ]
+        },
+        "ge_75ms": {
+          "pct": 16.45,
+          "k": 38,
+          "n": 231,
+          "ci95": [
+            12.23,
+            21.77
+          ]
+        },
+        "ge_100ms": {
+          "pct": 3.46,
+          "k": 8,
+          "n": 231,
+          "ci95": [
+            1.77,
+            6.68
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.997,
+        "robotiq_2f85": 0.997,
+        "so_arm_jaw": 0.9956,
+        "finray_tpu": 0.9827,
+        "digit_gel": 0.997
+      }
+    },
+    {
+      "detector": "tacwrist_film_fuse",
+      "target_fpr": 0.05,
+      "caught_pct": 64.07,
+      "caught_ci95": [
+        57.7,
+        69.98
+      ],
+      "n_caught": 148,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 58.0,
+      "warning_p10_ms": 16.7,
+      "warning_p90_ms": 92.0,
+      "fpr_all_held_pct": 9.52,
+      "fpr_all_held_ci95": [
+        6.11,
+        14.55
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.9112,
+      "auroc_vs_zeroslip": 0.9799,
+      "auprc_preloss": 0.9155,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 59.74,
+          "k": 138,
+          "n": 231,
+          "ci95": [
+            53.31,
+            65.86
+          ]
+        },
+        "ge_25ms": {
+          "pct": 52.38,
+          "k": 121,
+          "n": 231,
+          "ci95": [
+            45.95,
+            58.73
+          ]
+        },
+        "ge_50ms": {
+          "pct": 38.96,
+          "k": 90,
+          "n": 231,
+          "ci95": [
+            32.9,
+            45.38
+          ]
+        },
+        "ge_75ms": {
+          "pct": 16.45,
+          "k": 38,
+          "n": 231,
+          "ci95": [
+            12.23,
+            21.77
+          ]
+        },
+        "ge_100ms": {
+          "pct": 3.03,
+          "k": 7,
+          "n": 231,
+          "ci95": [
+            1.48,
+            6.12
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.9923,
+        "robotiq_2f85": 0.9925,
+        "so_arm_jaw": 0.9923,
+        "finray_tpu": 0.9911,
+        "digit_gel": 0.9925
+      }
+    },
+    {
+      "detector": "wrist_drop_legacy",
+      "target_fpr": 0.1,
+      "caught_pct": 0.0,
+      "caught_ci95": [
+        0.0,
+        1.64
+      ],
+      "n_caught": 0,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 0.0,
+      "warning_p10_ms": 0.0,
+      "warning_p90_ms": 0.0,
+      "fpr_all_held_pct": 7.41,
+      "fpr_all_held_ci95": [
+        4.46,
+        12.05
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.0372,
+      "auroc_vs_zeroslip": 0.0,
+      "auprc_preloss": 0.3559,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_25ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_50ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_75ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 1.2665,
+        "robotiq_2f85": 1.251,
+        "so_arm_jaw": 1.2502,
+        "finray_tpu": 1.2203,
+        "digit_gel": 1.2579
+      }
+    },
+    {
+      "detector": "wrist_hp_jerk",
+      "target_fpr": 0.1,
+      "caught_pct": 1.3,
+      "caught_ci95": [
+        0.44,
+        3.75
+      ],
+      "n_caught": 3,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 67.0,
+      "warning_p10_ms": 46.2,
+      "warning_p90_ms": 82.2,
+      "fpr_all_held_pct": 9.52,
+      "fpr_all_held_ci95": [
+        6.11,
+        14.55
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.2293,
+      "auroc_vs_zeroslip": 0.1763,
+      "auprc_preloss": 0.4019,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 1.3,
+          "k": 3,
+          "n": 231,
+          "ci95": [
+            0.44,
+            3.75
+          ]
+        },
+        "ge_25ms": {
+          "pct": 1.3,
+          "k": 3,
+          "n": 231,
+          "ci95": [
+            0.44,
+            3.75
+          ]
+        },
+        "ge_50ms": {
+          "pct": 0.87,
+          "k": 2,
+          "n": 231,
+          "ci95": [
+            0.24,
+            3.1
+          ]
+        },
+        "ge_75ms": {
+          "pct": 0.43,
+          "k": 1,
+          "n": 231,
+          "ci95": [
+            0.08,
+            2.41
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.2754,
+        "robotiq_2f85": 0.2739,
+        "so_arm_jaw": 0.2739,
+        "finray_tpu": 0.2739,
+        "digit_gel": 0.2784
+      }
+    },
+    {
+      "detector": "wrist_ema_vib",
+      "target_fpr": 0.1,
+      "caught_pct": 0.0,
+      "caught_ci95": [
+        0.0,
+        1.64
+      ],
+      "n_caught": 0,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 0.0,
+      "warning_p10_ms": 0.0,
+      "warning_p90_ms": 0.0,
+      "fpr_all_held_pct": 11.11,
+      "fpr_all_held_ci95": [
+        7.38,
+        16.39
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.3512,
+      "auroc_vs_zeroslip": 0.3007,
+      "auprc_preloss": 0.4496,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_25ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_50ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_75ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.0735,
+        "robotiq_2f85": 0.0736,
+        "so_arm_jaw": 0.0736,
+        "finray_tpu": 0.07,
+        "digit_gel": 0.0814
+      }
+    },
+    {
+      "detector": "wrist_grip_ratio",
+      "target_fpr": 0.1,
+      "caught_pct": 20.78,
+      "caught_ci95": [
+        16.05,
+        26.47
+      ],
+      "n_caught": 48,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 25.5,
+      "warning_p10_ms": 10.7,
+      "warning_p90_ms": 84.3,
+      "fpr_all_held_pct": 13.23,
+      "fpr_all_held_ci95": [
+        9.12,
+        18.8
+      ],
+      "fpr_no_slip_pct": 9.09,
+      "auroc_preloss": 0.7215,
+      "auroc_vs_zeroslip": 0.7426,
+      "auprc_preloss": 0.7204,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 18.61,
+          "k": 43,
+          "n": 231,
+          "ci95": [
+            14.12,
+            24.13
+          ]
+        },
+        "ge_25ms": {
+          "pct": 10.82,
+          "k": 25,
+          "n": 231,
+          "ci95": [
+            7.44,
+            15.49
+          ]
+        },
+        "ge_50ms": {
+          "pct": 7.36,
+          "k": 17,
+          "n": 231,
+          "ci95": [
+            4.65,
+            11.47
+          ]
+        },
+        "ge_75ms": {
+          "pct": 3.9,
+          "k": 9,
+          "n": 231,
+          "ci95": [
+            2.06,
+            7.24
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.87,
+          "k": 2,
+          "n": 231,
+          "ci95": [
+            0.24,
+            3.1
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 1.21,
+        "robotiq_2f85": 1.2101,
+        "so_arm_jaw": 1.1713,
+        "finray_tpu": 0.9898,
+        "digit_gel": 1.2194
+      }
+    },
+    {
+      "detector": "tactile_shear_lag",
+      "target_fpr": 0.1,
+      "caught_pct": 0.0,
+      "caught_ci95": [
+        0.0,
+        1.64
+      ],
+      "n_caught": 0,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 0.0,
+      "warning_p10_ms": 0.0,
+      "warning_p90_ms": 0.0,
+      "fpr_all_held_pct": 11.11,
+      "fpr_all_held_ci95": [
+        7.38,
+        16.39
+      ],
+      "fpr_no_slip_pct": 36.36,
+      "auroc_preloss": 0.5627,
+      "auroc_vs_zeroslip": 0.5789,
+      "auprc_preloss": 0.5242,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_25ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_50ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_75ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.9506,
+        "robotiq_2f85": 0.9508,
+        "so_arm_jaw": 0.9508,
+        "finray_tpu": 0.9593,
+        "digit_gel": 0.9601
+      }
+    },
+    {
+      "detector": "wrist_tcn",
+      "target_fpr": 0.1,
+      "caught_pct": 65.37,
+      "caught_ci95": [
+        59.03,
+        71.21
+      ],
+      "n_caught": 151,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 64.0,
+      "warning_p10_ms": 14.0,
+      "warning_p90_ms": 89.0,
+      "fpr_all_held_pct": 13.76,
+      "fpr_all_held_ci95": [
+        9.56,
+        19.39
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.8367,
+      "auroc_vs_zeroslip": 0.9327,
+      "auprc_preloss": 0.8176,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 60.17,
+          "k": 139,
+          "n": 231,
+          "ci95": [
+            53.74,
+            66.27
+          ]
+        },
+        "ge_25ms": {
+          "pct": 54.55,
+          "k": 126,
+          "n": 231,
+          "ci95": [
+            48.1,
+            60.84
+          ]
+        },
+        "ge_50ms": {
+          "pct": 45.02,
+          "k": 104,
+          "n": 231,
+          "ci95": [
+            38.74,
+            51.47
+          ]
+        },
+        "ge_75ms": {
+          "pct": 19.91,
+          "k": 46,
+          "n": 231,
+          "ci95": [
+            15.27,
+            25.54
+          ]
+        },
+        "ge_100ms": {
+          "pct": 1.3,
+          "k": 3,
+          "n": 231,
+          "ci95": [
+            0.44,
+            3.75
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.934,
+        "robotiq_2f85": 0.9388,
+        "so_arm_jaw": 0.9369,
+        "finray_tpu": 0.975,
+        "digit_gel": 0.9529
+      }
+    },
+    {
+      "detector": "tac_tcn",
+      "target_fpr": 0.1,
+      "caught_pct": 62.77,
+      "caught_ci95": [
+        56.38,
+        68.75
+      ],
+      "n_caught": 145,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 51.0,
+      "warning_p10_ms": 10.0,
+      "warning_p90_ms": 83.0,
+      "fpr_all_held_pct": 10.58,
+      "fpr_all_held_ci95": [
+        6.96,
+        15.78
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.8751,
+      "auroc_vs_zeroslip": 0.9866,
+      "auprc_preloss": 0.847,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 55.84,
+          "k": 129,
+          "n": 231,
+          "ci95": [
+            49.4,
+            62.1
+          ]
+        },
+        "ge_25ms": {
+          "pct": 48.05,
+          "k": 111,
+          "n": 231,
+          "ci95": [
+            41.69,
+            54.47
+          ]
+        },
+        "ge_50ms": {
+          "pct": 32.03,
+          "k": 74,
+          "n": 231,
+          "ci95": [
+            26.35,
+            38.3
+          ]
+        },
+        "ge_75ms": {
+          "pct": 11.69,
+          "k": 27,
+          "n": 231,
+          "ci95": [
+            8.16,
+            16.47
+          ]
+        },
+        "ge_100ms": {
+          "pct": 1.73,
+          "k": 4,
+          "n": 231,
+          "ci95": [
+            0.68,
+            4.37
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.9902,
+        "robotiq_2f85": 0.9899,
+        "so_arm_jaw": 0.9899,
+        "finray_tpu": 0.9882,
+        "digit_gel": 0.9925
+      }
+    },
+    {
+      "detector": "tacwrist_concat_tcn",
+      "target_fpr": 0.1,
+      "caught_pct": 70.56,
+      "caught_ci95": [
+        64.39,
+        76.07
+      ],
+      "n_caught": 163,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 73.0,
+      "warning_p10_ms": 19.0,
+      "warning_p90_ms": 96.8,
+      "fpr_all_held_pct": 16.4,
+      "fpr_all_held_ci95": [
+        11.8,
+        22.34
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.9079,
+      "auroc_vs_zeroslip": 0.9803,
+      "auprc_preloss": 0.9002,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 66.23,
+          "k": 153,
+          "n": 231,
+          "ci95": [
+            59.91,
+            72.02
+          ]
+        },
+        "ge_25ms": {
+          "pct": 60.17,
+          "k": 139,
+          "n": 231,
+          "ci95": [
+            53.74,
+            66.27
+          ]
+        },
+        "ge_50ms": {
+          "pct": 48.92,
+          "k": 113,
+          "n": 231,
+          "ci95": [
+            42.54,
+            55.33
+          ]
+        },
+        "ge_75ms": {
+          "pct": 33.33,
+          "k": 77,
+          "n": 231,
+          "ci95": [
+            27.57,
+            39.64
+          ]
+        },
+        "ge_100ms": {
+          "pct": 5.63,
+          "k": 13,
+          "n": 231,
+          "ci95": [
+            3.32,
+            9.39
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.9955,
+        "robotiq_2f85": 0.9908,
+        "so_arm_jaw": 0.9907,
+        "finray_tpu": 0.966,
+        "digit_gel": 0.9955
+      }
+    },
+    {
+      "detector": "tacwrist_film_fuse",
+      "target_fpr": 0.1,
+      "caught_pct": 73.59,
+      "caught_ci95": [
+        67.56,
+        78.86
+      ],
+      "n_caught": 170,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 63.0,
+      "warning_p10_ms": 18.8,
+      "warning_p90_ms": 94.0,
+      "fpr_all_held_pct": 14.81,
+      "fpr_all_held_ci95": [
+        10.45,
+        20.58
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.9112,
+      "auroc_vs_zeroslip": 0.9799,
+      "auprc_preloss": 0.9155,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 68.83,
+          "k": 159,
+          "n": 231,
+          "ci95": [
+            62.59,
+            74.46
+          ]
+        },
+        "ge_25ms": {
+          "pct": 60.61,
+          "k": 140,
+          "n": 231,
+          "ci95": [
+            54.18,
+            66.68
+          ]
+        },
+        "ge_50ms": {
+          "pct": 48.48,
+          "k": 112,
+          "n": 231,
+          "ci95": [
+            42.12,
+            54.9
+          ]
+        },
+        "ge_75ms": {
+          "pct": 24.68,
+          "k": 57,
+          "n": 231,
+          "ci95": [
+            19.56,
+            30.62
+          ]
+        },
+        "ge_100ms": {
+          "pct": 4.76,
+          "k": 11,
+          "n": 231,
+          "ci95": [
+            2.68,
+            8.32
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.9909,
+        "robotiq_2f85": 0.9893,
+        "so_arm_jaw": 0.9893,
+        "finray_tpu": 0.9728,
+        "digit_gel": 0.9911
+      }
+    }
+  ],
+  "paired_warning_analysis": {
+    "film_vs_concat_5pct": {
+      "n_total_slips": 231,
+      "n_both_caught": 93,
+      "n_a_only": 55,
+      "n_b_only": 12,
+      "a_median_ms_paired": 62.0,
+      "b_median_ms_paired": 64.0,
+      "median_paired_diff_ms": 2.0,
+      "mean_paired_diff_ms": -0.2,
+      "median_diff_ci95_ms": [
+        -2.0,
+        6.0
+      ],
+      "wilcoxon_p_value": 0.630679
+    },
+    "film_vs_tac_tcn_5pct": {
+      "n_total_slips": 231,
+      "n_both_caught": 78,
+      "n_a_only": 70,
+      "n_b_only": 7,
+      "a_median_ms_paired": 64.0,
+      "b_median_ms_paired": 51.0,
+      "median_paired_diff_ms": 6.5,
+      "mean_paired_diff_ms": 10.76,
+      "median_diff_ci95_ms": [
+        2.0,
+        12.0
+      ],
+      "wilcoxon_p_value": 4.1e-05
+    },
+    "film_vs_wrist_tcn_5pct": {
+      "n_total_slips": 231,
+      "n_both_caught": 73,
+      "n_a_only": 75,
+      "n_b_only": 24,
+      "a_median_ms_paired": 70.0,
+      "b_median_ms_paired": 64.0,
+      "median_paired_diff_ms": 8.0,
+      "mean_paired_diff_ms": 8.99,
+      "median_diff_ci95_ms": [
+        0.0,
+        18.0
+      ],
+      "wilcoxon_p_value": 0.011228
+    },
+    "film_vs_tactile_shear_lag_5pct": {
+      "n_total_slips": 231,
+      "n_both_caught": 0,
+      "n_a_only": 148,
+      "n_b_only": 0,
+      "a_median_ms_paired": 0.0,
+      "b_median_ms_paired": 0.0,
+      "median_paired_diff_ms": 0.0,
+      "mean_paired_diff_ms": 0.0,
+      "median_diff_ci95_ms": [
+        0.0,
+        0.0
+      ],
+      "wilcoxon_p_value": 1.0
+    }
+  },
+  "coulomb_vs_stribeck": [
+    {
+      "regime": "coulomb",
+      "stribeck_base": 1.0,
+      "detector": "wrist_ema_vib",
+      "caught_pct": 0.0,
+      "caught_ci95": [
+        0.0,
+        6.42
+      ],
+      "n_caught": 0,
+      "n_slips": 56,
+      "n_held": 84,
+      "warning_median_ms": 0.0,
+      "warning_p10_ms": 0.0,
+      "warning_p90_ms": 0.0,
+      "fpr_all_held_pct": 5.95,
+      "fpr_all_held_ci95": [
+        2.57,
+        13.19
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.3212,
+      "auroc_vs_zeroslip": 0.4911,
+      "auprc_preloss": 0.3054,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 56,
+          "ci95": [
+            0.0,
+            6.42
+          ]
+        },
+        "ge_25ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 56,
+          "ci95": [
+            0.0,
+            6.42
+          ]
+        },
+        "ge_50ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 56,
+          "ci95": [
+            0.0,
+            6.42
+          ]
+        },
+        "ge_75ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 56,
+          "ci95": [
+            0.0,
+            6.42
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 56,
+          "ci95": [
+            0.0,
+            6.42
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.5612,
+        "robotiq_2f85": 0.5619,
+        "so_arm_jaw": 0.5612,
+        "finray_tpu": 0.5612,
+        "digit_gel": 0.5692
+      }
+    },
+    {
+      "regime": "coulomb",
+      "stribeck_base": 1.0,
+      "detector": "wrist_grip_ratio",
+      "caught_pct": 8.93,
+      "caught_ci95": [
+        3.87,
+        19.26
+      ],
+      "n_caught": 5,
+      "n_slips": 56,
+      "n_held": 84,
+      "warning_median_ms": 17.0,
+      "warning_p10_ms": 4.0,
+      "warning_p90_ms": 67.0,
+      "fpr_all_held_pct": 2.38,
+      "fpr_all_held_ci95": [
+        0.66,
+        8.27
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.7666,
+      "auroc_vs_zeroslip": 0.8661,
+      "auprc_preloss": 0.6485,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 5.36,
+          "k": 3,
+          "n": 56,
+          "ci95": [
+            1.84,
+            14.61
+          ]
+        },
+        "ge_25ms": {
+          "pct": 3.57,
+          "k": 2,
+          "n": 56,
+          "ci95": [
+            0.98,
+            12.12
+          ]
+        },
+        "ge_50ms": {
+          "pct": 1.79,
+          "k": 1,
+          "n": 56,
+          "ci95": [
+            0.32,
+            9.45
+          ]
+        },
+        "ge_75ms": {
+          "pct": 1.79,
+          "k": 1,
+          "n": 56,
+          "ci95": [
+            0.32,
+            9.45
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 56,
+          "ci95": [
+            0.0,
+            6.42
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 1.8245,
+        "robotiq_2f85": 1.7251,
+        "so_arm_jaw": 1.3998,
+        "finray_tpu": 1.8245,
+        "digit_gel": 1.8245
+      }
+    },
+    {
+      "regime": "coulomb",
+      "stribeck_base": 1.0,
+      "detector": "tactile_shear_lag",
+      "caught_pct": 1.79,
+      "caught_ci95": [
+        0.32,
+        9.45
+      ],
+      "n_caught": 1,
+      "n_slips": 56,
+      "n_held": 84,
+      "warning_median_ms": 171.0,
+      "warning_p10_ms": 171.0,
+      "warning_p90_ms": 171.0,
+      "fpr_all_held_pct": 7.14,
+      "fpr_all_held_ci95": [
+        3.31,
+        14.72
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.5835,
+      "auroc_vs_zeroslip": 1.0,
+      "auprc_preloss": 0.4082,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 1.79,
+          "k": 1,
+          "n": 56,
+          "ci95": [
+            0.32,
+            9.45
+          ]
+        },
+        "ge_25ms": {
+          "pct": 1.79,
+          "k": 1,
+          "n": 56,
+          "ci95": [
+            0.32,
+            9.45
+          ]
+        },
+        "ge_50ms": {
+          "pct": 1.79,
+          "k": 1,
+          "n": 56,
+          "ci95": [
+            0.32,
+            9.45
+          ]
+        },
+        "ge_75ms": {
+          "pct": 1.79,
+          "k": 1,
+          "n": 56,
+          "ci95": [
+            0.32,
+            9.45
+          ]
+        },
+        "ge_100ms": {
+          "pct": 1.79,
+          "k": 1,
+          "n": 56,
+          "ci95": [
+            0.32,
+            9.45
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.93,
+        "robotiq_2f85": 0.9369,
+        "so_arm_jaw": 0.937,
+        "finray_tpu": 0.9373,
+        "digit_gel": 0.9444
+      }
+    },
+    {
+      "regime": "coulomb",
+      "stribeck_base": 1.0,
+      "detector": "wrist_tcn",
+      "caught_pct": 12.5,
+      "caught_ci95": [
+        6.19,
+        23.63
+      ],
+      "n_caught": 7,
+      "n_slips": 56,
+      "n_held": 84,
+      "warning_median_ms": 38.0,
+      "warning_p10_ms": 28.0,
+      "warning_p90_ms": 52.8,
+      "fpr_all_held_pct": 5.95,
+      "fpr_all_held_ci95": [
+        2.57,
+        13.19
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.7543,
+      "auroc_vs_zeroslip": 0.9464,
+      "auprc_preloss": 0.6336,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 12.5,
+          "k": 7,
+          "n": 56,
+          "ci95": [
+            6.19,
+            23.63
+          ]
+        },
+        "ge_25ms": {
+          "pct": 10.71,
+          "k": 6,
+          "n": 56,
+          "ci95": [
+            5.0,
+            21.47
+          ]
+        },
+        "ge_50ms": {
+          "pct": 1.79,
+          "k": 1,
+          "n": 56,
+          "ci95": [
+            0.32,
+            9.45
+          ]
+        },
+        "ge_75ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 56,
+          "ci95": [
+            0.0,
+            6.42
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 56,
+          "ci95": [
+            0.0,
+            6.42
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.948,
+        "robotiq_2f85": 0.9878,
+        "so_arm_jaw": 0.9859,
+        "finray_tpu": 0.9878,
+        "digit_gel": 0.9878
+      }
+    },
+    {
+      "regime": "coulomb",
+      "stribeck_base": 1.0,
+      "detector": "tac_tcn",
+      "caught_pct": 12.5,
+      "caught_ci95": [
+        6.19,
+        23.63
+      ],
+      "n_caught": 7,
+      "n_slips": 56,
+      "n_held": 84,
+      "warning_median_ms": 79.0,
+      "warning_p10_ms": 39.0,
+      "warning_p90_ms": 96.2,
+      "fpr_all_held_pct": 4.76,
+      "fpr_all_held_ci95": [
+        1.87,
+        11.61
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.8916,
+      "auroc_vs_zeroslip": 0.9911,
+      "auprc_preloss": 0.7658,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 12.5,
+          "k": 7,
+          "n": 56,
+          "ci95": [
+            6.19,
+            23.63
+          ]
+        },
+        "ge_25ms": {
+          "pct": 10.71,
+          "k": 6,
+          "n": 56,
+          "ci95": [
+            5.0,
+            21.47
+          ]
+        },
+        "ge_50ms": {
+          "pct": 10.71,
+          "k": 6,
+          "n": 56,
+          "ci95": [
+            5.0,
+            21.47
+          ]
+        },
+        "ge_75ms": {
+          "pct": 7.14,
+          "k": 4,
+          "n": 56,
+          "ci95": [
+            2.81,
+            16.98
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 56,
+          "ci95": [
+            0.0,
+            6.42
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.996,
+        "robotiq_2f85": 0.9899,
+        "so_arm_jaw": 0.9945,
+        "finray_tpu": 0.996,
+        "digit_gel": 0.996
+      }
+    },
+    {
+      "regime": "coulomb",
+      "stribeck_base": 1.0,
+      "detector": "tacwrist_concat_tcn",
+      "caught_pct": 46.43,
+      "caught_ci95": [
+        34.02,
+        59.3
+      ],
+      "n_caught": 26,
+      "n_slips": 56,
+      "n_held": 84,
+      "warning_median_ms": 71.0,
+      "warning_p10_ms": 16.0,
+      "warning_p90_ms": 108.0,
+      "fpr_all_held_pct": 3.57,
+      "fpr_all_held_ci95": [
+        1.22,
+        9.98
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.929,
+      "auroc_vs_zeroslip": 0.9821,
+      "auprc_preloss": 0.8838,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 46.43,
+          "k": 26,
+          "n": 56,
+          "ci95": [
+            34.02,
+            59.3
+          ]
+        },
+        "ge_25ms": {
+          "pct": 37.5,
+          "k": 21,
+          "n": 56,
+          "ci95": [
+            26.01,
+            50.59
+          ]
+        },
+        "ge_50ms": {
+          "pct": 26.79,
+          "k": 15,
+          "n": 56,
+          "ci95": [
+            16.96,
+            39.59
+          ]
+        },
+        "ge_75ms": {
+          "pct": 19.64,
+          "k": 11,
+          "n": 56,
+          "ci95": [
+            11.34,
+            31.84
+          ]
+        },
+        "ge_100ms": {
+          "pct": 10.71,
+          "k": 6,
+          "n": 56,
+          "ci95": [
+            5.0,
+            21.47
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.9956,
+        "robotiq_2f85": 0.9953,
+        "so_arm_jaw": 0.9951,
+        "finray_tpu": 0.9951,
+        "digit_gel": 0.9956
+      }
+    },
+    {
+      "regime": "coulomb",
+      "stribeck_base": 1.0,
+      "detector": "tacwrist_film_fuse",
+      "caught_pct": 51.79,
+      "caught_ci95": [
+        39.01,
+        64.33
+      ],
+      "n_caught": 29,
+      "n_slips": 56,
+      "n_held": 84,
+      "warning_median_ms": 53.0,
+      "warning_p10_ms": 11.2,
+      "warning_p90_ms": 98.4,
+      "fpr_all_held_pct": 7.14,
+      "fpr_all_held_ci95": [
+        3.31,
+        14.72
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.9311,
+      "auroc_vs_zeroslip": 1.0,
+      "auprc_preloss": 0.8591,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 46.43,
+          "k": 26,
+          "n": 56,
+          "ci95": [
+            34.02,
+            59.3
+          ]
+        },
+        "ge_25ms": {
+          "pct": 42.86,
+          "k": 24,
+          "n": 56,
+          "ci95": [
+            30.77,
+            55.86
+          ]
+        },
+        "ge_50ms": {
+          "pct": 30.36,
+          "k": 17,
+          "n": 56,
+          "ci95": [
+            19.9,
+            43.34
+          ]
+        },
+        "ge_75ms": {
+          "pct": 12.5,
+          "k": 7,
+          "n": 56,
+          "ci95": [
+            6.19,
+            23.63
+          ]
+        },
+        "ge_100ms": {
+          "pct": 3.57,
+          "k": 2,
+          "n": 56,
+          "ci95": [
+            0.98,
+            12.12
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.9945,
+        "robotiq_2f85": 0.9906,
+        "so_arm_jaw": 0.9933,
+        "finray_tpu": 0.9945,
+        "digit_gel": 0.9945
+      }
+    },
+    {
+      "regime": "stribeck",
+      "stribeck_base": 0.7,
+      "detector": "wrist_ema_vib",
+      "caught_pct": 0.0,
+      "caught_ci95": [
+        0.0,
+        1.64
+      ],
+      "n_caught": 0,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 0.0,
+      "warning_p10_ms": 0.0,
+      "warning_p90_ms": 0.0,
+      "fpr_all_held_pct": 6.35,
+      "fpr_all_held_ci95": [
+        3.67,
+        10.77
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.3512,
+      "auroc_vs_zeroslip": 0.3007,
+      "auprc_preloss": 0.4496,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_25ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_50ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_75ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.0907,
+        "robotiq_2f85": 0.1005,
+        "so_arm_jaw": 0.0821,
+        "finray_tpu": 0.082,
+        "digit_gel": 0.1006
+      }
+    },
+    {
+      "regime": "stribeck",
+      "stribeck_base": 0.7,
+      "detector": "wrist_grip_ratio",
+      "caught_pct": 9.09,
+      "caught_ci95": [
+        6.02,
+        13.5
+      ],
+      "n_caught": 21,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 15.0,
+      "warning_p10_ms": 7.0,
+      "warning_p90_ms": 89.0,
+      "fpr_all_held_pct": 4.76,
+      "fpr_all_held_ci95": [
+        2.53,
+        8.8
+      ],
+      "fpr_no_slip_pct": 9.09,
+      "auroc_preloss": 0.7215,
+      "auroc_vs_zeroslip": 0.7426,
+      "auprc_preloss": 0.7204,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 6.93,
+          "k": 16,
+          "n": 231,
+          "ci95": [
+            4.31,
+            10.95
+          ]
+        },
+        "ge_25ms": {
+          "pct": 3.9,
+          "k": 9,
+          "n": 231,
+          "ci95": [
+            2.06,
+            7.24
+          ]
+        },
+        "ge_50ms": {
+          "pct": 3.03,
+          "k": 7,
+          "n": 231,
+          "ci95": [
+            1.48,
+            6.12
+          ]
+        },
+        "ge_75ms": {
+          "pct": 1.73,
+          "k": 4,
+          "n": 231,
+          "ci95": [
+            0.68,
+            4.37
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.87,
+          "k": 2,
+          "n": 231,
+          "ci95": [
+            0.24,
+            3.1
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 1.3265,
+        "robotiq_2f85": 1.552,
+        "so_arm_jaw": 1.2241,
+        "finray_tpu": 1.3208,
+        "digit_gel": 1.5521
+      }
+    },
+    {
+      "regime": "stribeck",
+      "stribeck_base": 0.7,
+      "detector": "tactile_shear_lag",
+      "caught_pct": 0.0,
+      "caught_ci95": [
+        0.0,
+        1.64
+      ],
+      "n_caught": 0,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 0.0,
+      "warning_p10_ms": 0.0,
+      "warning_p90_ms": 0.0,
+      "fpr_all_held_pct": 5.82,
+      "fpr_all_held_ci95": [
+        3.28,
+        10.12
+      ],
+      "fpr_no_slip_pct": 36.36,
+      "auroc_preloss": 0.5627,
+      "auroc_vs_zeroslip": 0.5789,
+      "auprc_preloss": 0.5242,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_25ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_50ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_75ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.0,
+          "k": 0,
+          "n": 231,
+          "ci95": [
+            0.0,
+            1.64
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.9717,
+        "robotiq_2f85": 0.9692,
+        "so_arm_jaw": 0.9692,
+        "finray_tpu": 0.9696,
+        "digit_gel": 0.9717
+      }
+    },
+    {
+      "regime": "stribeck",
+      "stribeck_base": 0.7,
+      "detector": "wrist_tcn",
+      "caught_pct": 41.99,
+      "caught_ci95": [
+        35.81,
+        48.44
+      ],
+      "n_caught": 97,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 60.0,
+      "warning_p10_ms": 17.6,
+      "warning_p90_ms": 89.0,
+      "fpr_all_held_pct": 6.88,
+      "fpr_all_held_ci95": [
+        4.06,
+        11.41
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.8367,
+      "auroc_vs_zeroslip": 0.9327,
+      "auprc_preloss": 0.8176,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 40.26,
+          "k": 93,
+          "n": 231,
+          "ci95": [
+            34.14,
+            46.69
+          ]
+        },
+        "ge_25ms": {
+          "pct": 34.63,
+          "k": 80,
+          "n": 231,
+          "ci95": [
+            28.79,
+            40.97
+          ]
+        },
+        "ge_50ms": {
+          "pct": 29.0,
+          "k": 67,
+          "n": 231,
+          "ci95": [
+            23.53,
+            35.16
+          ]
+        },
+        "ge_75ms": {
+          "pct": 9.96,
+          "k": 23,
+          "n": 231,
+          "ci95": [
+            6.73,
+            14.5
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.43,
+          "k": 1,
+          "n": 231,
+          "ci95": [
+            0.08,
+            2.41
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.9517,
+        "robotiq_2f85": 0.9801,
+        "so_arm_jaw": 0.9781,
+        "finray_tpu": 0.9802,
+        "digit_gel": 0.9801
+      }
+    },
+    {
+      "regime": "stribeck",
+      "stribeck_base": 0.7,
+      "detector": "tac_tcn",
+      "caught_pct": 36.8,
+      "caught_ci95": [
+        30.84,
+        43.18
+      ],
+      "n_caught": 85,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 50.0,
+      "warning_p10_ms": 12.0,
+      "warning_p90_ms": 77.6,
+      "fpr_all_held_pct": 5.82,
+      "fpr_all_held_ci95": [
+        3.28,
+        10.12
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.8751,
+      "auroc_vs_zeroslip": 0.9866,
+      "auprc_preloss": 0.847,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 33.33,
+          "k": 77,
+          "n": 231,
+          "ci95": [
+            27.57,
+            39.64
+          ]
+        },
+        "ge_25ms": {
+          "pct": 28.14,
+          "k": 65,
+          "n": 231,
+          "ci95": [
+            22.73,
+            34.26
+          ]
+        },
+        "ge_50ms": {
+          "pct": 18.61,
+          "k": 43,
+          "n": 231,
+          "ci95": [
+            14.12,
+            24.13
+          ]
+        },
+        "ge_75ms": {
+          "pct": 5.63,
+          "k": 13,
+          "n": 231,
+          "ci95": [
+            3.32,
+            9.39
+          ]
+        },
+        "ge_100ms": {
+          "pct": 0.87,
+          "k": 2,
+          "n": 231,
+          "ci95": [
+            0.24,
+            3.1
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.9931,
+        "robotiq_2f85": 0.9952,
+        "so_arm_jaw": 0.9931,
+        "finray_tpu": 0.9932,
+        "digit_gel": 0.9952
+      }
+    },
+    {
+      "regime": "stribeck",
+      "stribeck_base": 0.7,
+      "detector": "tacwrist_concat_tcn",
+      "caught_pct": 45.45,
+      "caught_ci95": [
+        39.16,
+        51.9
+      ],
+      "n_caught": 105,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 61.0,
+      "warning_p10_ms": 20.4,
+      "warning_p90_ms": 93.2,
+      "fpr_all_held_pct": 11.11,
+      "fpr_all_held_ci95": [
+        7.38,
+        16.39
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.9079,
+      "auroc_vs_zeroslip": 0.9803,
+      "auprc_preloss": 0.9002,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 43.29,
+          "k": 100,
+          "n": 231,
+          "ci95": [
+            37.06,
+            49.74
+          ]
+        },
+        "ge_25ms": {
+          "pct": 38.53,
+          "k": 89,
+          "n": 231,
+          "ci95": [
+            32.49,
+            44.94
+          ]
+        },
+        "ge_50ms": {
+          "pct": 28.14,
+          "k": 65,
+          "n": 231,
+          "ci95": [
+            22.73,
+            34.26
+          ]
+        },
+        "ge_75ms": {
+          "pct": 16.45,
+          "k": 38,
+          "n": 231,
+          "ci95": [
+            12.23,
+            21.77
+          ]
+        },
+        "ge_100ms": {
+          "pct": 3.46,
+          "k": 8,
+          "n": 231,
+          "ci95": [
+            1.77,
+            6.68
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.997,
+        "robotiq_2f85": 0.997,
+        "so_arm_jaw": 0.9956,
+        "finray_tpu": 0.9827,
+        "digit_gel": 0.997
+      }
+    },
+    {
+      "regime": "stribeck",
+      "stribeck_base": 0.7,
+      "detector": "tacwrist_film_fuse",
+      "caught_pct": 64.07,
+      "caught_ci95": [
+        57.7,
+        69.98
+      ],
+      "n_caught": 148,
+      "n_slips": 231,
+      "n_held": 189,
+      "warning_median_ms": 58.0,
+      "warning_p10_ms": 16.7,
+      "warning_p90_ms": 92.0,
+      "fpr_all_held_pct": 9.52,
+      "fpr_all_held_ci95": [
+        6.11,
+        14.55
+      ],
+      "fpr_no_slip_pct": 0.0,
+      "auroc_preloss": 0.9112,
+      "auroc_vs_zeroslip": 0.9799,
+      "auprc_preloss": 0.9155,
+      "recall_at_lead_ms": {
+        "ge_10ms": {
+          "pct": 59.74,
+          "k": 138,
+          "n": 231,
+          "ci95": [
+            53.31,
+            65.86
+          ]
+        },
+        "ge_25ms": {
+          "pct": 52.38,
+          "k": 121,
+          "n": 231,
+          "ci95": [
+            45.95,
+            58.73
+          ]
+        },
+        "ge_50ms": {
+          "pct": 38.96,
+          "k": 90,
+          "n": 231,
+          "ci95": [
+            32.9,
+            45.38
+          ]
+        },
+        "ge_75ms": {
+          "pct": 16.45,
+          "k": 38,
+          "n": 231,
+          "ci95": [
+            12.23,
+            21.77
+          ]
+        },
+        "ge_100ms": {
+          "pct": 3.03,
+          "k": 7,
+          "n": 231,
+          "ci95": [
+            1.48,
+            6.12
+          ]
+        }
+      },
+      "fold_thresholds": {
+        "franka_hand": 0.9923,
+        "robotiq_2f85": 0.9925,
+        "so_arm_jaw": 0.9923,
+        "finray_tpu": 0.9911,
+        "digit_gel": 0.9925
+      }
+    }
+  ],
+  "balanced_reflex_suite_stats": {
+    "franka_hand": {
+      "std_test_feasible_slips": 35,
+      "std_test_safe_held": 25,
+      "holdable_tasks": [
+        "drawer_light",
+        "drawer_softclose",
+        "cabinet_magnet",
+        "jug_lift",
+        "tight_book",
+        "unplug"
+      ],
+      "balanced_suite_slips": 64,
+      "balanced_suite_held": 36
+    },
+    "robotiq_2f85": {
+      "std_test_feasible_slips": 43,
+      "std_test_safe_held": 41,
+      "holdable_tasks": [
+        "drawer_light",
+        "drawer_softclose",
+        "cabinet_magnet",
+        "jug_lift",
+        "tight_book",
+        "unplug",
+        "wet_handle"
+      ],
+      "balanced_suite_slips": 64,
+      "balanced_suite_held": 36
+    },
+    "so_arm_jaw": {
+      "std_test_feasible_slips": 3,
+      "std_test_safe_held": 9,
+      "holdable_tasks": [
+        "drawer_light"
+      ],
+      "balanced_suite_slips": 64,
+      "balanced_suite_held": 36
+    },
+    "finray_tpu": {
+      "std_test_feasible_slips": 29,
+      "std_test_safe_held": 21,
+      "holdable_tasks": [
+        "drawer_light",
+        "cabinet_magnet",
+        "jug_lift",
+        "tight_book",
+        "unplug"
+      ],
+      "balanced_suite_slips": 64,
+      "balanced_suite_held": 29
+    },
+    "digit_gel": {
+      "std_test_feasible_slips": 40,
+      "std_test_safe_held": 26,
+      "holdable_tasks": [
+        "drawer_light",
+        "drawer_softclose",
+        "cabinet_magnet",
+        "jug_lift",
+        "tight_book",
+        "unplug"
+      ],
+      "balanced_suite_slips": 64,
+      "balanced_suite_held": 36
+    }
+  },
+  "ppo_val_utilities": {
+    "101": {
+      "franka_hand": 0.7422,
+      "robotiq_2f85": 0.5356,
+      "so_arm_jaw": 0.5238,
+      "finray_tpu": 0.6227,
+      "digit_gel": 0.478
+    },
+    "202": {
+      "franka_hand": 0.8052,
+      "robotiq_2f85": 0.5401,
+      "so_arm_jaw": 0.5501,
+      "finray_tpu": 0.5929,
+      "digit_gel": 0.4776
+    },
+    "303": {
+      "franka_hand": 0.8053,
+      "robotiq_2f85": 0.539,
+      "so_arm_jaw": 0.6608,
+      "finray_tpu": 0.5967,
+      "digit_gel": 0.4765
+    }
+  },
+  "cost_aware_reflex": [
+    {
+      "method": "open_loop_nominal",
+      "n_slips": 320,
+      "n_held": 173,
+      "uncrushed_rescue_pct": 0.0,
+      "uncrushed_rescue_ci95": [
+        0.0,
+        1.19
+      ],
+      "raw_opened_pct": 0.0,
+      "slip_crush_pct": 0.0,
+      "slip_crush_ci95": [
+        0.0,
+        1.19
+      ],
+      "held_false_boost_pct": 0.0,
+      "held_false_boost_ci95": [
+        0.0,
+        2.17
+      ],
+      "held_crush_pct": 0.0,
+      "held_crush_ci95": [
+        0.0,
+        2.17
+      ],
+      "mean_excess_impulse_Ns": 0.0,
+      "per_gripper": {
+        "franka_hand": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 0.0,
+          "uncrushed_rescue_ci95": [
+            0.0,
+            5.66
+          ],
+          "slip_crush_pct": 0.0,
+          "held_false_boost_pct": 0.0,
+          "held_crush_pct": 0.0
+        },
+        "robotiq_2f85": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 0.0,
+          "uncrushed_rescue_ci95": [
+            0.0,
+            5.66
+          ],
+          "slip_crush_pct": 0.0,
+          "held_false_boost_pct": 0.0,
+          "held_crush_pct": 0.0
+        },
+        "so_arm_jaw": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 0.0,
+          "uncrushed_rescue_ci95": [
+            0.0,
+            5.66
+          ],
+          "slip_crush_pct": 0.0,
+          "held_false_boost_pct": 0.0,
+          "held_crush_pct": 0.0
+        },
+        "finray_tpu": {
+          "n_slips": 64,
+          "n_held": 29,
+          "uncrushed_rescue_pct": 0.0,
+          "uncrushed_rescue_ci95": [
+            0.0,
+            5.66
+          ],
+          "slip_crush_pct": 0.0,
+          "held_false_boost_pct": 0.0,
+          "held_crush_pct": 0.0
+        },
+        "digit_gel": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 0.0,
+          "uncrushed_rescue_ci95": [
+            0.0,
+            5.66
+          ],
+          "slip_crush_pct": 0.0,
+          "held_false_boost_pct": 0.0,
+          "held_crush_pct": 0.0
+        }
+      }
+    },
+    {
+      "method": "bang_bang_tactile",
+      "n_slips": 320,
+      "n_held": 173,
+      "uncrushed_rescue_pct": 0.0,
+      "uncrushed_rescue_ci95": [
+        0.0,
+        1.19
+      ],
+      "raw_opened_pct": 0.0,
+      "slip_crush_pct": 0.0,
+      "slip_crush_ci95": [
+        0.0,
+        1.19
+      ],
+      "held_false_boost_pct": 2.31,
+      "held_false_boost_ci95": [
+        0.9,
+        5.79
+      ],
+      "held_crush_pct": 2.31,
+      "held_crush_ci95": [
+        0.9,
+        5.79
+      ],
+      "mean_excess_impulse_Ns": 0.399,
+      "per_gripper": {
+        "franka_hand": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 0.0,
+          "uncrushed_rescue_ci95": [
+            0.0,
+            5.66
+          ],
+          "slip_crush_pct": 0.0,
+          "held_false_boost_pct": 2.78,
+          "held_crush_pct": 2.78
+        },
+        "robotiq_2f85": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 0.0,
+          "uncrushed_rescue_ci95": [
+            0.0,
+            5.66
+          ],
+          "slip_crush_pct": 0.0,
+          "held_false_boost_pct": 8.33,
+          "held_crush_pct": 8.33
+        },
+        "so_arm_jaw": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 0.0,
+          "uncrushed_rescue_ci95": [
+            0.0,
+            5.66
+          ],
+          "slip_crush_pct": 0.0,
+          "held_false_boost_pct": 0.0,
+          "held_crush_pct": 0.0
+        },
+        "finray_tpu": {
+          "n_slips": 64,
+          "n_held": 29,
+          "uncrushed_rescue_pct": 0.0,
+          "uncrushed_rescue_ci95": [
+            0.0,
+            5.66
+          ],
+          "slip_crush_pct": 0.0,
+          "held_false_boost_pct": 0.0,
+          "held_crush_pct": 0.0
+        },
+        "digit_gel": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 0.0,
+          "uncrushed_rescue_ci95": [
+            0.0,
+            5.66
+          ],
+          "slip_crush_pct": 0.0,
+          "held_false_boost_pct": 0.0,
+          "held_crush_pct": 0.0
+        }
+      }
+    },
+    {
+      "method": "bang_bang_film",
+      "n_slips": 320,
+      "n_held": 173,
+      "uncrushed_rescue_pct": 0.0,
+      "uncrushed_rescue_ci95": [
+        0.0,
+        1.19
+      ],
+      "raw_opened_pct": 49.69,
+      "slip_crush_pct": 70.0,
+      "slip_crush_ci95": [
+        64.77,
+        74.76
+      ],
+      "held_false_boost_pct": 6.94,
+      "held_false_boost_ci95": [
+        4.01,
+        11.73
+      ],
+      "held_crush_pct": 6.94,
+      "held_crush_ci95": [
+        4.01,
+        11.73
+      ],
+      "mean_excess_impulse_Ns": 10.151,
+      "per_gripper": {
+        "franka_hand": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 0.0,
+          "uncrushed_rescue_ci95": [
+            0.0,
+            5.66
+          ],
+          "slip_crush_pct": 64.06,
+          "held_false_boost_pct": 5.56,
+          "held_crush_pct": 5.56
+        },
+        "robotiq_2f85": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 0.0,
+          "uncrushed_rescue_ci95": [
+            0.0,
+            5.66
+          ],
+          "slip_crush_pct": 98.44,
+          "held_false_boost_pct": 13.89,
+          "held_crush_pct": 13.89
+        },
+        "so_arm_jaw": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 0.0,
+          "uncrushed_rescue_ci95": [
+            0.0,
+            5.66
+          ],
+          "slip_crush_pct": 95.31,
+          "held_false_boost_pct": 8.33,
+          "held_crush_pct": 8.33
+        },
+        "finray_tpu": {
+          "n_slips": 64,
+          "n_held": 29,
+          "uncrushed_rescue_pct": 0.0,
+          "uncrushed_rescue_ci95": [
+            0.0,
+            5.66
+          ],
+          "slip_crush_pct": 40.62,
+          "held_false_boost_pct": 6.9,
+          "held_crush_pct": 6.9
+        },
+        "digit_gel": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 0.0,
+          "uncrushed_rescue_ci95": [
+            0.0,
+            5.66
+          ],
+          "slip_crush_pct": 51.56,
+          "held_false_boost_pct": 0.0,
+          "held_crush_pct": 0.0
+        }
+      }
+    },
+    {
+      "method": "p_slip_concat",
+      "n_slips": 320,
+      "n_held": 173,
+      "uncrushed_rescue_pct": 45.31,
+      "uncrushed_rescue_ci95": [
+        39.95,
+        50.79
+      ],
+      "raw_opened_pct": 52.5,
+      "slip_crush_pct": 12.19,
+      "slip_crush_ci95": [
+        9.04,
+        16.23
+      ],
+      "held_false_boost_pct": 46.24,
+      "held_false_boost_ci95": [
+        38.98,
+        53.67
+      ],
+      "held_crush_pct": 6.36,
+      "held_crush_ci95": [
+        3.59,
+        11.03
+      ],
+      "mean_excess_impulse_Ns": 0.656,
+      "per_gripper": {
+        "franka_hand": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 32.81,
+          "uncrushed_rescue_ci95": [
+            22.57,
+            45.0
+          ],
+          "slip_crush_pct": 3.12,
+          "held_false_boost_pct": 27.78,
+          "held_crush_pct": 2.78
+        },
+        "robotiq_2f85": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 50.0,
+          "uncrushed_rescue_ci95": [
+            38.1,
+            61.9
+          ],
+          "slip_crush_pct": 23.44,
+          "held_false_boost_pct": 41.67,
+          "held_crush_pct": 8.33
+        },
+        "so_arm_jaw": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 78.12,
+          "uncrushed_rescue_ci95": [
+            66.57,
+            86.5
+          ],
+          "slip_crush_pct": 6.25,
+          "held_false_boost_pct": 38.89,
+          "held_crush_pct": 8.33
+        },
+        "finray_tpu": {
+          "n_slips": 64,
+          "n_held": 29,
+          "uncrushed_rescue_pct": 26.56,
+          "uncrushed_rescue_ci95": [
+            17.3,
+            38.48
+          ],
+          "slip_crush_pct": 7.81,
+          "held_false_boost_pct": 62.07,
+          "held_crush_pct": 0.0
+        },
+        "digit_gel": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 39.06,
+          "uncrushed_rescue_ci95": [
+            28.06,
+            51.31
+          ],
+          "slip_crush_pct": 20.31,
+          "held_false_boost_pct": 63.89,
+          "held_crush_pct": 11.11
+        }
+      }
+    },
+    {
+      "method": "p_slip_film",
+      "n_slips": 320,
+      "n_held": 173,
+      "uncrushed_rescue_pct": 46.56,
+      "uncrushed_rescue_ci95": [
+        41.17,
+        52.04
+      ],
+      "raw_opened_pct": 53.75,
+      "slip_crush_pct": 11.88,
+      "slip_crush_ci95": [
+        8.78,
+        15.88
+      ],
+      "held_false_boost_pct": 55.49,
+      "held_false_boost_ci95": [
+        48.05,
+        62.7
+      ],
+      "held_crush_pct": 10.4,
+      "held_crush_ci95": [
+        6.68,
+        15.85
+      ],
+      "mean_excess_impulse_Ns": 0.657,
+      "per_gripper": {
+        "franka_hand": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 35.94,
+          "uncrushed_rescue_ci95": [
+            25.29,
+            48.18
+          ],
+          "slip_crush_pct": 1.56,
+          "held_false_boost_pct": 33.33,
+          "held_crush_pct": 0.0
+        },
+        "robotiq_2f85": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 43.75,
+          "uncrushed_rescue_ci95": [
+            32.29,
+            55.91
+          ],
+          "slip_crush_pct": 25.0,
+          "held_false_boost_pct": 44.44,
+          "held_crush_pct": 11.11
+        },
+        "so_arm_jaw": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 84.38,
+          "uncrushed_rescue_ci95": [
+            73.57,
+            91.29
+          ],
+          "slip_crush_pct": 3.12,
+          "held_false_boost_pct": 61.11,
+          "held_crush_pct": 25.0
+        },
+        "finray_tpu": {
+          "n_slips": 64,
+          "n_held": 29,
+          "uncrushed_rescue_pct": 32.81,
+          "uncrushed_rescue_ci95": [
+            22.57,
+            45.0
+          ],
+          "slip_crush_pct": 7.81,
+          "held_false_boost_pct": 68.97,
+          "held_crush_pct": 3.45
+        },
+        "digit_gel": {
+          "n_slips": 64,
+          "n_held": 36,
+          "uncrushed_rescue_pct": 35.94,
+          "uncrushed_rescue_ci95": [
+            25.29,
+            48.18
+          ],
+          "slip_crush_pct": 21.88,
+          "held_false_boost_pct": 72.22,
+          "held_crush_pct": 11.11
+        }
+      }
+    },
+    {
+      "method": "ppo_cost_aware_3seed_mean",
+      "seeds": [
+        101,
+        202,
+        303
+      ],
+      "per_seed": [
+        {
+          "method": "ppo_cost_aware_seed101",
+          "seed": 101,
+          "n_slips": 320,
+          "n_held": 173,
+          "uncrushed_rescue_pct": 42.19,
+          "uncrushed_rescue_ci95": [
+            36.9,
+            47.66
+          ],
+          "raw_opened_pct": 45.62,
+          "slip_crush_pct": 6.25,
+          "slip_crush_ci95": [
+            4.08,
+            9.46
+          ],
+          "held_false_boost_pct": 46.24,
+          "held_false_boost_ci95": [
+            38.98,
+            53.67
+          ],
+          "held_crush_pct": 5.78,
+          "held_crush_ci95": [
+            3.17,
+            10.31
+          ],
+          "mean_excess_impulse_Ns": 0.545,
+          "per_gripper": {
+            "franka_hand": {
+              "n_slips": 64,
+              "n_held": 36,
+              "uncrushed_rescue_pct": 23.44,
+              "uncrushed_rescue_ci95": [
+                14.75,
+                35.13
+              ],
+              "slip_crush_pct": 0.0,
+              "held_false_boost_pct": 27.78,
+              "held_crush_pct": 0.0
+            },
+            "robotiq_2f85": {
+              "n_slips": 64,
+              "n_held": 36,
+              "uncrushed_rescue_pct": 46.88,
+              "uncrushed_rescue_ci95": [
+                35.18,
+                58.93
+              ],
+              "slip_crush_pct": 15.62,
+              "held_false_boost_pct": 38.89,
+              "held_crush_pct": 0.0
+            },
+            "so_arm_jaw": {
+              "n_slips": 64,
+              "n_held": 36,
+              "uncrushed_rescue_pct": 73.44,
+              "uncrushed_rescue_ci95": [
+                61.52,
+                82.7
+              ],
+              "slip_crush_pct": 1.56,
+              "held_false_boost_pct": 47.22,
+              "held_crush_pct": 25.0
+            },
+            "finray_tpu": {
+              "n_slips": 64,
+              "n_held": 29,
+              "uncrushed_rescue_pct": 23.44,
+              "uncrushed_rescue_ci95": [
+                14.75,
+                35.13
+              ],
+              "slip_crush_pct": 1.56,
+              "held_false_boost_pct": 58.62,
+              "held_crush_pct": 0.0
+            },
+            "digit_gel": {
+              "n_slips": 64,
+              "n_held": 36,
+              "uncrushed_rescue_pct": 43.75,
+              "uncrushed_rescue_ci95": [
+                32.29,
+                55.91
+              ],
+              "slip_crush_pct": 12.5,
+              "held_false_boost_pct": 61.11,
+              "held_crush_pct": 2.78
+            }
+          }
+        },
+        {
+          "method": "ppo_cost_aware_seed202",
+          "seed": 202,
+          "n_slips": 320,
+          "n_held": 173,
+          "uncrushed_rescue_pct": 45.31,
+          "uncrushed_rescue_ci95": [
+            39.95,
+            50.79
+          ],
+          "raw_opened_pct": 48.75,
+          "slip_crush_pct": 5.94,
+          "slip_crush_ci95": [
+            3.83,
+            9.09
+          ],
+          "held_false_boost_pct": 47.98,
+          "held_false_boost_ci95": [
+            40.66,
+            55.38
+          ],
+          "held_crush_pct": 7.51,
+          "held_crush_ci95": [
+            4.44,
+            12.43
+          ],
+          "mean_excess_impulse_Ns": 0.559,
+          "per_gripper": {
+            "franka_hand": {
+              "n_slips": 64,
+              "n_held": 36,
+              "uncrushed_rescue_pct": 23.44,
+              "uncrushed_rescue_ci95": [
+                14.75,
+                35.13
+              ],
+              "slip_crush_pct": 0.0,
+              "held_false_boost_pct": 27.78,
+              "held_crush_pct": 2.78
+            },
+            "robotiq_2f85": {
+              "n_slips": 64,
+              "n_held": 36,
+              "uncrushed_rescue_pct": 45.31,
+              "uncrushed_rescue_ci95": [
+                33.73,
+                57.43
+              ],
+              "slip_crush_pct": 14.06,
+              "held_false_boost_pct": 38.89,
+              "held_crush_pct": 2.78
+            },
+            "so_arm_jaw": {
+              "n_slips": 64,
+              "n_held": 36,
+              "uncrushed_rescue_pct": 81.25,
+              "uncrushed_rescue_ci95": [
+                70.03,
+                88.94
+              ],
+              "slip_crush_pct": 1.56,
+              "held_false_boost_pct": 47.22,
+              "held_crush_pct": 25.0
+            },
+            "finray_tpu": {
+              "n_slips": 64,
+              "n_held": 29,
+              "uncrushed_rescue_pct": 32.81,
+              "uncrushed_rescue_ci95": [
+                22.57,
+                45.0
+              ],
+              "slip_crush_pct": 3.12,
+              "held_false_boost_pct": 68.97,
+              "held_crush_pct": 3.45
+            },
+            "digit_gel": {
+              "n_slips": 64,
+              "n_held": 36,
+              "uncrushed_rescue_pct": 43.75,
+              "uncrushed_rescue_ci95": [
+                32.29,
+                55.91
+              ],
+              "slip_crush_pct": 10.94,
+              "held_false_boost_pct": 61.11,
+              "held_crush_pct": 2.78
+            }
+          }
+        },
+        {
+          "method": "ppo_cost_aware_seed303",
+          "seed": 303,
+          "n_slips": 320,
+          "n_held": 173,
+          "uncrushed_rescue_pct": 41.88,
+          "uncrushed_rescue_ci95": [
+            36.6,
+            47.35
+          ],
+          "raw_opened_pct": 45.0,
+          "slip_crush_pct": 6.88,
+          "slip_crush_ci95": [
+            4.58,
+            10.19
+          ],
+          "held_false_boost_pct": 46.82,
+          "held_false_boost_ci95": [
+            39.54,
+            54.24
+          ],
+          "held_crush_pct": 6.36,
+          "held_crush_ci95": [
+            3.59,
+            11.03
+          ],
+          "mean_excess_impulse_Ns": 0.55,
+          "per_gripper": {
+            "franka_hand": {
+              "n_slips": 64,
+              "n_held": 36,
+              "uncrushed_rescue_pct": 26.56,
+              "uncrushed_rescue_ci95": [
+                17.3,
+                38.48
+              ],
+              "slip_crush_pct": 1.56,
+              "held_false_boost_pct": 27.78,
+              "held_crush_pct": 0.0
+            },
+            "robotiq_2f85": {
+              "n_slips": 64,
+              "n_held": 36,
+              "uncrushed_rescue_pct": 42.19,
+              "uncrushed_rescue_ci95": [
+                30.87,
+                54.39
+              ],
+              "slip_crush_pct": 15.62,
+              "held_false_boost_pct": 38.89,
+              "held_crush_pct": 0.0
+            },
+            "so_arm_jaw": {
+              "n_slips": 64,
+              "n_held": 36,
+              "uncrushed_rescue_pct": 81.25,
+              "uncrushed_rescue_ci95": [
+                70.03,
+                88.94
+              ],
+              "slip_crush_pct": 1.56,
+              "held_false_boost_pct": 47.22,
+              "held_crush_pct": 25.0
+            },
+            "finray_tpu": {
+              "n_slips": 64,
+              "n_held": 29,
+              "uncrushed_rescue_pct": 23.44,
+              "uncrushed_rescue_ci95": [
+                14.75,
+                35.13
+              ],
+              "slip_crush_pct": 1.56,
+              "held_false_boost_pct": 62.07,
+              "held_crush_pct": 3.45
+            },
+            "digit_gel": {
+              "n_slips": 64,
+              "n_held": 36,
+              "uncrushed_rescue_pct": 35.94,
+              "uncrushed_rescue_ci95": [
+                25.29,
+                48.18
+              ],
+              "slip_crush_pct": 14.06,
+              "held_false_boost_pct": 61.11,
+              "held_crush_pct": 2.78
+            }
+          }
+        }
+      ],
+      "uncrushed_rescue_pct_mean": 43.13,
+      "uncrushed_rescue_pct_std": 1.55,
+      "slip_crush_pct_mean": 6.36,
+      "slip_crush_pct_std": 0.39,
+      "held_false_boost_pct_mean": 47.01,
+      "held_false_boost_pct_std": 0.72,
+      "held_crush_pct_mean": 6.55,
+      "held_crush_pct_std": 0.72,
+      "pooled_across_seeds": {
+        "n_slips": 960,
+        "n_held": 519,
+        "uncrushed_rescue_pct": 43.12,
+        "uncrushed_rescue_ci95": [
+          40.03,
+          46.28
+        ],
+        "raw_opened_pct": 46.46,
+        "slip_crush_pct": 6.35,
+        "slip_crush_ci95": [
+          4.98,
+          8.08
+        ],
+        "held_false_boost_pct": 47.01,
+        "held_false_boost_ci95": [
+          42.76,
+          51.31
+        ],
+        "held_crush_pct": 6.55,
+        "held_crush_ci95": [
+          4.73,
+          9.02
+        ],
+        "mean_excess_impulse_Ns": 0.552,
+        "per_gripper": {
+          "franka_hand": {
+            "n_slips": 192,
+            "n_held": 108,
+            "uncrushed_rescue_pct": 24.48,
+            "uncrushed_rescue_ci95": [
+              18.94,
+              31.02
+            ],
+            "slip_crush_pct": 0.52,
+            "held_false_boost_pct": 27.78,
+            "held_crush_pct": 0.93
+          },
+          "robotiq_2f85": {
+            "n_slips": 192,
+            "n_held": 108,
+            "uncrushed_rescue_pct": 44.79,
+            "uncrushed_rescue_ci95": [
+              37.93,
+              51.86
+            ],
+            "slip_crush_pct": 15.1,
+            "held_false_boost_pct": 38.89,
+            "held_crush_pct": 0.93
+          },
+          "so_arm_jaw": {
+            "n_slips": 192,
+            "n_held": 108,
+            "uncrushed_rescue_pct": 78.65,
+            "uncrushed_rescue_ci95": [
+              72.32,
+              83.85
+            ],
+            "slip_crush_pct": 1.56,
+            "held_false_boost_pct": 47.22,
+            "held_crush_pct": 25.0
+          },
+          "finray_tpu": {
+            "n_slips": 192,
+            "n_held": 87,
+            "uncrushed_rescue_pct": 26.56,
+            "uncrushed_rescue_ci95": [
+              20.82,
+              33.22
+            ],
+            "slip_crush_pct": 2.08,
+            "held_false_boost_pct": 63.22,
+            "held_crush_pct": 2.3
+          },
+          "digit_gel": {
+            "n_slips": 192,
+            "n_held": 108,
+            "uncrushed_rescue_pct": 41.15,
+            "uncrushed_rescue_ci95": [
+              34.43,
+              48.21
+            ],
+            "slip_crush_pct": 12.5,
+            "held_false_boost_pct": 61.11,
+            "held_crush_pct": 2.78
+          }
+        }
+      }
+    }
+  ],
+  "parameter_sensitivity": [
+    {
+      "dome_scale": 0.5,
+      "k_scale": 1.0,
+      "tac": {
+        "caught_pct": 0.0,
+        "caught_ci95": [
+          0.0,
+          20.39
+        ],
+        "n_caught": 0,
+        "n_slips": 15,
+        "n_held": 21,
+        "warning_median_ms": 0.0,
+        "warning_p10_ms": 0.0,
+        "warning_p90_ms": 0.0,
+        "fpr_all_held_pct": 4.76,
+        "fpr_all_held_ci95": [
+          0.85,
+          22.67
+        ],
+        "fpr_no_slip_pct": 0.0,
+        "auroc_preloss": 0.5333,
+        "auroc_vs_zeroslip": 0.5,
+        "auprc_preloss": 0.4241,
+        "recall_at_lead_ms": {
+          "ge_10ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 15,
+            "ci95": [
+              0.0,
+              20.39
+            ]
+          },
+          "ge_25ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 15,
+            "ci95": [
+              0.0,
+              20.39
+            ]
+          },
+          "ge_50ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 15,
+            "ci95": [
+              0.0,
+              20.39
+            ]
+          },
+          "ge_75ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 15,
+            "ci95": [
+              0.0,
+              20.39
+            ]
+          },
+          "ge_100ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 15,
+            "ci95": [
+              0.0,
+              20.39
+            ]
+          }
+        },
+        "fold_thresholds": {
+          "franka_hand": 0.9694,
+          "finray_tpu": 0.9835,
+          "digit_gel": 0.9835
+        }
+      },
+      "film_fuse": {
+        "caught_pct": 26.67,
+        "caught_ci95": [
+          10.9,
+          51.95
+        ],
+        "n_caught": 4,
+        "n_slips": 15,
+        "n_held": 21,
+        "warning_median_ms": 65.0,
+        "warning_p10_ms": 30.9,
+        "warning_p90_ms": 101.9,
+        "fpr_all_held_pct": 4.76,
+        "fpr_all_held_ci95": [
+          0.85,
+          22.67
+        ],
+        "fpr_no_slip_pct": 0.0,
+        "auroc_preloss": 0.8667,
+        "auroc_vs_zeroslip": 0.5,
+        "auprc_preloss": 0.8444,
+        "recall_at_lead_ms": {
+          "ge_10ms": {
+            "pct": 26.67,
+            "k": 4,
+            "n": 15,
+            "ci95": [
+              10.9,
+              51.95
+            ]
+          },
+          "ge_25ms": {
+            "pct": 26.67,
+            "k": 4,
+            "n": 15,
+            "ci95": [
+              10.9,
+              51.95
+            ]
+          },
+          "ge_50ms": {
+            "pct": 13.33,
+            "k": 2,
+            "n": 15,
+            "ci95": [
+              3.74,
+              37.88
+            ]
+          },
+          "ge_75ms": {
+            "pct": 13.33,
+            "k": 2,
+            "n": 15,
+            "ci95": [
+              3.74,
+              37.88
+            ]
+          },
+          "ge_100ms": {
+            "pct": 6.67,
+            "k": 1,
+            "n": 15,
+            "ci95": [
+              1.19,
+              29.82
+            ]
+          }
+        },
+        "fold_thresholds": {
+          "franka_hand": 0.9944,
+          "finray_tpu": 0.9914,
+          "digit_gel": 0.9944
+        }
+      },
+      "ppo_uncrushed_rescue_pct": 55.56,
+      "ppo_n_slips": 9
+    },
+    {
+      "dome_scale": 1.0,
+      "k_scale": 1.0,
+      "tac": {
+        "caught_pct": 0.0,
+        "caught_ci95": [
+          0.0,
+          32.44
+        ],
+        "n_caught": 0,
+        "n_slips": 8,
+        "n_held": 28,
+        "warning_median_ms": 0.0,
+        "warning_p10_ms": 0.0,
+        "warning_p90_ms": 0.0,
+        "fpr_all_held_pct": 3.57,
+        "fpr_all_held_ci95": [
+          0.63,
+          17.71
+        ],
+        "fpr_no_slip_pct": 0.0,
+        "auroc_preloss": 0.5491,
+        "auroc_vs_zeroslip": 0.5,
+        "auprc_preloss": 0.2541,
+        "recall_at_lead_ms": {
+          "ge_10ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 8,
+            "ci95": [
+              0.0,
+              32.44
+            ]
+          },
+          "ge_25ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 8,
+            "ci95": [
+              0.0,
+              32.44
+            ]
+          },
+          "ge_50ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 8,
+            "ci95": [
+              0.0,
+              32.44
+            ]
+          },
+          "ge_75ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 8,
+            "ci95": [
+              0.0,
+              32.44
+            ]
+          },
+          "ge_100ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 8,
+            "ci95": [
+              0.0,
+              32.44
+            ]
+          }
+        },
+        "fold_thresholds": {
+          "franka_hand": 0.9312,
+          "finray_tpu": 0.9837,
+          "digit_gel": 0.9837
+        }
+      },
+      "film_fuse": {
+        "caught_pct": 25.0,
+        "caught_ci95": [
+          7.15,
+          59.07
+        ],
+        "n_caught": 2,
+        "n_slips": 8,
+        "n_held": 28,
+        "warning_median_ms": 23.5,
+        "warning_p10_ms": 20.7,
+        "warning_p90_ms": 26.3,
+        "fpr_all_held_pct": 21.43,
+        "fpr_all_held_ci95": [
+          10.21,
+          39.54
+        ],
+        "fpr_no_slip_pct": 0.0,
+        "auroc_preloss": 0.933,
+        "auroc_vs_zeroslip": 0.5,
+        "auprc_preloss": 0.6844,
+        "recall_at_lead_ms": {
+          "ge_10ms": {
+            "pct": 25.0,
+            "k": 2,
+            "n": 8,
+            "ci95": [
+              7.15,
+              59.07
+            ]
+          },
+          "ge_25ms": {
+            "pct": 12.5,
+            "k": 1,
+            "n": 8,
+            "ci95": [
+              2.24,
+              47.09
+            ]
+          },
+          "ge_50ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 8,
+            "ci95": [
+              0.0,
+              32.44
+            ]
+          },
+          "ge_75ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 8,
+            "ci95": [
+              0.0,
+              32.44
+            ]
+          },
+          "ge_100ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 8,
+            "ci95": [
+              0.0,
+              32.44
+            ]
+          }
+        },
+        "fold_thresholds": {
+          "franka_hand": 0.9938,
+          "finray_tpu": 0.9139,
+          "digit_gel": 0.9938
+        }
+      },
+      "ppo_uncrushed_rescue_pct": 42.86,
+      "ppo_n_slips": 7
+    },
+    {
+      "dome_scale": 2.0,
+      "k_scale": 1.0,
+      "tac": {
+        "caught_pct": 16.67,
+        "caught_ci95": [
+          3.01,
+          56.35
+        ],
+        "n_caught": 1,
+        "n_slips": 6,
+        "n_held": 30,
+        "warning_median_ms": 159.0,
+        "warning_p10_ms": 159.0,
+        "warning_p90_ms": 159.0,
+        "fpr_all_held_pct": 10.0,
+        "fpr_all_held_ci95": [
+          3.46,
+          25.62
+        ],
+        "fpr_no_slip_pct": 33.33,
+        "auroc_preloss": 0.4556,
+        "auroc_vs_zeroslip": 0.2778,
+        "auprc_preloss": 0.2227,
+        "recall_at_lead_ms": {
+          "ge_10ms": {
+            "pct": 16.67,
+            "k": 1,
+            "n": 6,
+            "ci95": [
+              3.01,
+              56.35
+            ]
+          },
+          "ge_25ms": {
+            "pct": 16.67,
+            "k": 1,
+            "n": 6,
+            "ci95": [
+              3.01,
+              56.35
+            ]
+          },
+          "ge_50ms": {
+            "pct": 16.67,
+            "k": 1,
+            "n": 6,
+            "ci95": [
+              3.01,
+              56.35
+            ]
+          },
+          "ge_75ms": {
+            "pct": 16.67,
+            "k": 1,
+            "n": 6,
+            "ci95": [
+              3.01,
+              56.35
+            ]
+          },
+          "ge_100ms": {
+            "pct": 16.67,
+            "k": 1,
+            "n": 6,
+            "ci95": [
+              3.01,
+              56.35
+            ]
+          }
+        },
+        "fold_thresholds": {
+          "franka_hand": 0.9694,
+          "finray_tpu": 0.9931,
+          "digit_gel": 0.9931
+        }
+      },
+      "film_fuse": {
+        "caught_pct": 50.0,
+        "caught_ci95": [
+          18.76,
+          81.24
+        ],
+        "n_caught": 3,
+        "n_slips": 6,
+        "n_held": 30,
+        "warning_median_ms": 81.0,
+        "warning_p10_ms": 24.2,
+        "warning_p90_ms": 109.0,
+        "fpr_all_held_pct": 10.0,
+        "fpr_all_held_ci95": [
+          3.46,
+          25.62
+        ],
+        "fpr_no_slip_pct": 0.0,
+        "auroc_preloss": 0.9111,
+        "auroc_vs_zeroslip": 1.0,
+        "auprc_preloss": 0.7758,
+        "recall_at_lead_ms": {
+          "ge_10ms": {
+            "pct": 50.0,
+            "k": 3,
+            "n": 6,
+            "ci95": [
+              18.76,
+              81.24
+            ]
+          },
+          "ge_25ms": {
+            "pct": 33.33,
+            "k": 2,
+            "n": 6,
+            "ci95": [
+              9.68,
+              70.0
+            ]
+          },
+          "ge_50ms": {
+            "pct": 33.33,
+            "k": 2,
+            "n": 6,
+            "ci95": [
+              9.68,
+              70.0
+            ]
+          },
+          "ge_75ms": {
+            "pct": 33.33,
+            "k": 2,
+            "n": 6,
+            "ci95": [
+              9.68,
+              70.0
+            ]
+          },
+          "ge_100ms": {
+            "pct": 16.67,
+            "k": 1,
+            "n": 6,
+            "ci95": [
+              3.01,
+              56.35
+            ]
+          }
+        },
+        "fold_thresholds": {
+          "franka_hand": 0.9969,
+          "finray_tpu": 0.9878,
+          "digit_gel": 0.9969
+        }
+      },
+      "ppo_uncrushed_rescue_pct": 20.0,
+      "ppo_n_slips": 5
+    },
+    {
+      "dome_scale": 1.0,
+      "k_scale": 0.5,
+      "tac": {
+        "caught_pct": 0.0,
+        "caught_ci95": [
+          0.0,
+          32.44
+        ],
+        "n_caught": 0,
+        "n_slips": 8,
+        "n_held": 28,
+        "warning_median_ms": 0.0,
+        "warning_p10_ms": 0.0,
+        "warning_p90_ms": 0.0,
+        "fpr_all_held_pct": 14.29,
+        "fpr_all_held_ci95": [
+          5.7,
+          31.49
+        ],
+        "fpr_no_slip_pct": 0.0,
+        "auroc_preloss": 0.558,
+        "auroc_vs_zeroslip": 0.5,
+        "auprc_preloss": 0.249,
+        "recall_at_lead_ms": {
+          "ge_10ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 8,
+            "ci95": [
+              0.0,
+              32.44
+            ]
+          },
+          "ge_25ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 8,
+            "ci95": [
+              0.0,
+              32.44
+            ]
+          },
+          "ge_50ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 8,
+            "ci95": [
+              0.0,
+              32.44
+            ]
+          },
+          "ge_75ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 8,
+            "ci95": [
+              0.0,
+              32.44
+            ]
+          },
+          "ge_100ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 8,
+            "ci95": [
+              0.0,
+              32.44
+            ]
+          }
+        },
+        "fold_thresholds": {
+          "franka_hand": 0.9155,
+          "finray_tpu": 0.9892,
+          "digit_gel": 0.9892
+        }
+      },
+      "film_fuse": {
+        "caught_pct": 50.0,
+        "caught_ci95": [
+          21.52,
+          78.48
+        ],
+        "n_caught": 4,
+        "n_slips": 8,
+        "n_held": 28,
+        "warning_median_ms": 42.0,
+        "warning_p10_ms": 22.2,
+        "warning_p90_ms": 57.6,
+        "fpr_all_held_pct": 0.0,
+        "fpr_all_held_ci95": [
+          0.0,
+          12.06
+        ],
+        "fpr_no_slip_pct": 0.0,
+        "auroc_preloss": 0.9911,
+        "auroc_vs_zeroslip": 1.0,
+        "auprc_preloss": 0.9705,
+        "recall_at_lead_ms": {
+          "ge_10ms": {
+            "pct": 50.0,
+            "k": 4,
+            "n": 8,
+            "ci95": [
+              21.52,
+              78.48
+            ]
+          },
+          "ge_25ms": {
+            "pct": 37.5,
+            "k": 3,
+            "n": 8,
+            "ci95": [
+              13.68,
+              69.43
+            ]
+          },
+          "ge_50ms": {
+            "pct": 25.0,
+            "k": 2,
+            "n": 8,
+            "ci95": [
+              7.15,
+              59.07
+            ]
+          },
+          "ge_75ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 8,
+            "ci95": [
+              0.0,
+              32.44
+            ]
+          },
+          "ge_100ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 8,
+            "ci95": [
+              0.0,
+              32.44
+            ]
+          }
+        },
+        "fold_thresholds": {
+          "franka_hand": 0.9905,
+          "finray_tpu": 0.9885,
+          "digit_gel": 0.9905
+        }
+      },
+      "ppo_uncrushed_rescue_pct": 40.0,
+      "ppo_n_slips": 5
+    },
+    {
+      "dome_scale": 1.0,
+      "k_scale": 2.0,
+      "tac": {
+        "caught_pct": 0.0,
+        "caught_ci95": [
+          0.0,
+          21.53
+        ],
+        "n_caught": 0,
+        "n_slips": 14,
+        "n_held": 22,
+        "warning_median_ms": 0.0,
+        "warning_p10_ms": 0.0,
+        "warning_p90_ms": 0.0,
+        "fpr_all_held_pct": 4.55,
+        "fpr_all_held_ci95": [
+          0.81,
+          21.8
+        ],
+        "fpr_no_slip_pct": 0.0,
+        "auroc_preloss": 0.211,
+        "auroc_vs_zeroslip": 0.5,
+        "auprc_preloss": 0.2753,
+        "recall_at_lead_ms": {
+          "ge_10ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 14,
+            "ci95": [
+              0.0,
+              21.53
+            ]
+          },
+          "ge_25ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 14,
+            "ci95": [
+              0.0,
+              21.53
+            ]
+          },
+          "ge_50ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 14,
+            "ci95": [
+              0.0,
+              21.53
+            ]
+          },
+          "ge_75ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 14,
+            "ci95": [
+              0.0,
+              21.53
+            ]
+          },
+          "ge_100ms": {
+            "pct": 0.0,
+            "k": 0,
+            "n": 14,
+            "ci95": [
+              0.0,
+              21.53
+            ]
+          }
+        },
+        "fold_thresholds": {
+          "franka_hand": 0.9541,
+          "finray_tpu": 0.9879,
+          "digit_gel": 0.9879
+        }
+      },
+      "film_fuse": {
+        "caught_pct": 78.57,
+        "caught_ci95": [
+          52.41,
+          92.43
+        ],
+        "n_caught": 11,
+        "n_slips": 14,
+        "n_held": 22,
+        "warning_median_ms": 69.0,
+        "warning_p10_ms": 39.0,
+        "warning_p90_ms": 114.0,
+        "fpr_all_held_pct": 13.64,
+        "fpr_all_held_ci95": [
+          4.75,
+          33.33
+        ],
+        "fpr_no_slip_pct": 0.0,
+        "auroc_preloss": 0.8214,
+        "auroc_vs_zeroslip": 0.5,
+        "auprc_preloss": 0.7206,
+        "recall_at_lead_ms": {
+          "ge_10ms": {
+            "pct": 78.57,
+            "k": 11,
+            "n": 14,
+            "ci95": [
+              52.41,
+              92.43
+            ]
+          },
+          "ge_25ms": {
+            "pct": 78.57,
+            "k": 11,
+            "n": 14,
+            "ci95": [
+              52.41,
+              92.43
+            ]
+          },
+          "ge_50ms": {
+            "pct": 57.14,
+            "k": 8,
+            "n": 14,
+            "ci95": [
+              32.59,
+              78.62
+            ]
+          },
+          "ge_75ms": {
+            "pct": 35.71,
+            "k": 5,
+            "n": 14,
+            "ci95": [
+              16.34,
+              61.24
+            ]
+          },
+          "ge_100ms": {
+            "pct": 14.29,
+            "k": 2,
+            "n": 14,
+            "ci95": [
+              4.01,
+              39.94
+            ]
+          }
+        },
+        "fold_thresholds": {
+          "franka_hand": 0.9792,
+          "finray_tpu": 0.9792,
+          "digit_gel": 0.979
+        }
+      },
+      "ppo_uncrushed_rescue_pct": 62.5,
+      "ppo_n_slips": 8
+    }
+  ],
+  "validation_3d": {
+    "overall": {
+      "n_episodes": 80,
+      "n_slips": 43,
+      "n_held": 37,
+      "tac_op_auroc": 0.8004,
+      "tac_zs_auroc": 1.0,
+      "wrist_op_auroc": 0.9271,
+      "film_zero_shot_op_auroc": 0.9824,
+      "reflex_3d": {
+        "open_loop": {
+          "n_slips": 43,
+          "n_held": 37,
+          "uncrushed_rescue_pct": 0.0,
+          "uncrushed_rescue_ci95": [
+            0.0,
+            8.2
+          ],
+          "slip_crush_pct": 0.0,
+          "slip_crush_ci95": [
+            0.0,
+            8.2
+          ],
+          "held_crush_pct": 0.0,
+          "held_crush_ci95": [
+            0.0,
+            9.41
+          ],
+          "held_false_boost_pct": 0.0,
+          "failure_modes_on_slips": {
+            "rescued_uncrushed": 0,
+            "dropped_without_crush": 43,
+            "crushed_while_rescuing": 0,
+            "crushed_and_dropped": 0
+          }
+        },
+        "bang_bang": {
+          "n_slips": 43,
+          "n_held": 37,
+          "uncrushed_rescue_pct": 0.0,
+          "uncrushed_rescue_ci95": [
+            0.0,
+            8.2
+          ],
+          "slip_crush_pct": 100.0,
+          "slip_crush_ci95": [
+            91.8,
+            100.0
+          ],
+          "held_crush_pct": 35.14,
+          "held_crush_ci95": [
+            21.83,
+            51.24
+          ],
+          "held_false_boost_pct": 35.14,
+          "failure_modes_on_slips": {
+            "rescued_uncrushed": 0,
+            "dropped_without_crush": 0,
+            "crushed_while_rescuing": 43,
+            "crushed_and_dropped": 0
+          }
+        },
+        "bounded_reflex": {
+          "n_slips": 43,
+          "n_held": 37,
+          "uncrushed_rescue_pct": 100.0,
+          "uncrushed_rescue_ci95": [
+            91.8,
+            100.0
+          ],
+          "slip_crush_pct": 0.0,
+          "slip_crush_ci95": [
+            0.0,
+            8.2
+          ],
+          "held_crush_pct": 0.0,
+          "held_crush_ci95": [
+            0.0,
+            9.41
+          ],
+          "held_false_boost_pct": 35.14,
+          "failure_modes_on_slips": {
+            "rescued_uncrushed": 43,
+            "dropped_without_crush": 0,
+            "crushed_while_rescuing": 0,
+            "crushed_and_dropped": 0
+          }
+        },
+        "ppo_zero_shot_3d": {
+          "n_slips": 43,
+          "n_held": 37,
+          "uncrushed_rescue_pct": 100.0,
+          "uncrushed_rescue_ci95": [
+            91.8,
+            100.0
+          ],
+          "slip_crush_pct": 0.0,
+          "slip_crush_ci95": [
+            0.0,
+            8.2
+          ],
+          "held_crush_pct": 0.0,
+          "held_crush_ci95": [
+            0.0,
+            9.41
+          ],
+          "held_false_boost_pct": 83.78,
+          "failure_modes_on_slips": {
+            "rescued_uncrushed": 43,
+            "dropped_without_crush": 0,
+            "crushed_while_rescuing": 0,
+            "crushed_and_dropped": 0
+          }
+        }
+      }
+    },
+    "per_task": {
+      "compliant_lift_3d": {
+        "n_episodes": 40,
+        "n_slips": 14,
+        "n_held": 26,
+        "tac_op_auroc": 0.8956,
+        "tac_zs_auroc": 1.0,
+        "wrist_op_auroc": 1.0,
+        "film_zero_shot_op_auroc": 0.978,
+        "reflex_3d": {
+          "open_loop": {
+            "n_slips": 14,
+            "n_held": 26,
+            "uncrushed_rescue_pct": 0.0,
+            "uncrushed_rescue_ci95": [
+              0.0,
+              21.53
+            ],
+            "slip_crush_pct": 0.0,
+            "slip_crush_ci95": [
+              0.0,
+              21.53
+            ],
+            "held_crush_pct": 0.0,
+            "held_crush_ci95": [
+              0.0,
+              12.87
+            ],
+            "held_false_boost_pct": 0.0,
+            "failure_modes_on_slips": {
+              "rescued_uncrushed": 0,
+              "dropped_without_crush": 14,
+              "crushed_while_rescuing": 0,
+              "crushed_and_dropped": 0
+            }
+          },
+          "bang_bang": {
+            "n_slips": 14,
+            "n_held": 26,
+            "uncrushed_rescue_pct": 0.0,
+            "uncrushed_rescue_ci95": [
+              0.0,
+              21.53
+            ],
+            "slip_crush_pct": 100.0,
+            "slip_crush_ci95": [
+              78.47,
+              100.0
+            ],
+            "held_crush_pct": 19.23,
+            "held_crush_ci95": [
+              8.51,
+              37.88
+            ],
+            "held_false_boost_pct": 19.23,
+            "failure_modes_on_slips": {
+              "rescued_uncrushed": 0,
+              "dropped_without_crush": 0,
+              "crushed_while_rescuing": 14,
+              "crushed_and_dropped": 0
+            }
+          },
+          "bounded_reflex": {
+            "n_slips": 14,
+            "n_held": 26,
+            "uncrushed_rescue_pct": 100.0,
+            "uncrushed_rescue_ci95": [
+              78.47,
+              100.0
+            ],
+            "slip_crush_pct": 0.0,
+            "slip_crush_ci95": [
+              0.0,
+              21.53
+            ],
+            "held_crush_pct": 0.0,
+            "held_crush_ci95": [
+              0.0,
+              12.87
+            ],
+            "held_false_boost_pct": 19.23,
+            "failure_modes_on_slips": {
+              "rescued_uncrushed": 14,
+              "dropped_without_crush": 0,
+              "crushed_while_rescuing": 0,
+              "crushed_and_dropped": 0
+            }
+          },
+          "ppo_zero_shot_3d": {
+            "n_slips": 14,
+            "n_held": 26,
+            "uncrushed_rescue_pct": 100.0,
+            "uncrushed_rescue_ci95": [
+              78.47,
+              100.0
+            ],
+            "slip_crush_pct": 0.0,
+            "slip_crush_ci95": [
+              0.0,
+              21.53
+            ],
+            "held_crush_pct": 0.0,
+            "held_crush_ci95": [
+              0.0,
+              12.87
+            ],
+            "held_false_boost_pct": 100.0,
+            "failure_modes_on_slips": {
+              "rescued_uncrushed": 14,
+              "dropped_without_crush": 0,
+              "crushed_while_rescuing": 0,
+              "crushed_and_dropped": 0
+            }
+          }
+        }
+      },
+      "friction_pull_3d": {
+        "n_episodes": 40,
+        "n_slips": 29,
+        "n_held": 11,
+        "tac_op_auroc": 0.5956,
+        "tac_zs_auroc": 1.0,
+        "wrist_op_auroc": 0.6552,
+        "film_zero_shot_op_auroc": 0.9812,
+        "reflex_3d": {
+          "open_loop": {
+            "n_slips": 29,
+            "n_held": 11,
+            "uncrushed_rescue_pct": 0.0,
+            "uncrushed_rescue_ci95": [
+              0.0,
+              11.7
+            ],
+            "slip_crush_pct": 0.0,
+            "slip_crush_ci95": [
+              0.0,
+              11.7
+            ],
+            "held_crush_pct": 0.0,
+            "held_crush_ci95": [
+              0.0,
+              25.88
+            ],
+            "held_false_boost_pct": 0.0,
+            "failure_modes_on_slips": {
+              "rescued_uncrushed": 0,
+              "dropped_without_crush": 29,
+              "crushed_while_rescuing": 0,
+              "crushed_and_dropped": 0
+            }
+          },
+          "bang_bang": {
+            "n_slips": 29,
+            "n_held": 11,
+            "uncrushed_rescue_pct": 0.0,
+            "uncrushed_rescue_ci95": [
+              0.0,
+              11.7
+            ],
+            "slip_crush_pct": 100.0,
+            "slip_crush_ci95": [
+              88.3,
+              100.0
+            ],
+            "held_crush_pct": 72.73,
+            "held_crush_ci95": [
+              43.44,
+              90.25
+            ],
+            "held_false_boost_pct": 72.73,
+            "failure_modes_on_slips": {
+              "rescued_uncrushed": 0,
+              "dropped_without_crush": 0,
+              "crushed_while_rescuing": 29,
+              "crushed_and_dropped": 0
+            }
+          },
+          "bounded_reflex": {
+            "n_slips": 29,
+            "n_held": 11,
+            "uncrushed_rescue_pct": 100.0,
+            "uncrushed_rescue_ci95": [
+              88.3,
+              100.0
+            ],
+            "slip_crush_pct": 0.0,
+            "slip_crush_ci95": [
+              0.0,
+              11.7
+            ],
+            "held_crush_pct": 0.0,
+            "held_crush_ci95": [
+              0.0,
+              25.88
+            ],
+            "held_false_boost_pct": 72.73,
+            "failure_modes_on_slips": {
+              "rescued_uncrushed": 29,
+              "dropped_without_crush": 0,
+              "crushed_while_rescuing": 0,
+              "crushed_and_dropped": 0
+            }
+          },
+          "ppo_zero_shot_3d": {
+            "n_slips": 29,
+            "n_held": 11,
+            "uncrushed_rescue_pct": 100.0,
+            "uncrushed_rescue_ci95": [
+              88.3,
+              100.0
+            ],
+            "slip_crush_pct": 0.0,
+            "slip_crush_ci95": [
+              0.0,
+              11.7
+            ],
+            "held_crush_pct": 0.0,
+            "held_crush_ci95": [
+              0.0,
+              25.88
+            ],
+            "held_false_boost_pct": 45.45,
+            "failure_modes_on_slips": {
+              "rescued_uncrushed": 29,
+              "dropped_without_crush": 0,
+              "crushed_while_rescuing": 0,
+              "crushed_and_dropped": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}
